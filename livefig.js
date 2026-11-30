@@ -137,8 +137,11 @@
    \\varphi, \\vartheta; capitals \\Gamma \\Delta \\Theta \\Lambda \\Xi \\Pi \\Sigma \\Phi \\Psi
    \\Omega), \\le \\ge \\ne \\approx \\sim \\in \\to \\mapsto \\equiv \\propto \\pm \\cdot \\times
    \\infty \\partial \\ell \\nabla \\sum \\int \\prod \\dots \\ldots \\mid \\langle \\rangle, \\mathbb{R}
-   (also N Z Q C E P), \\text{...} \\mathrm{...} \\operatorname{...} (upright), \\sqrt{x} (as √x),
-   \\frac{a}{b} (as a/b), spaces \\, \\; \\quad, and \\{ \\} \\$.
+   (also N Z Q C E P), \\mathcal{F} (capital letters, KaTeX's calligraphic font), \\text{...}
+   \\mathrm{...} \\operatorname{...} (upright; \\operatorname{asinh} x keeps a thin space before x),
+   \\sqrt{x} (as √x; a longer argument in brackets, \\sqrt{4p(1-p)k} as √(4p(1−p)k)),
+   \\frac{a}{b} (as a/b), spaces \\, \\; \\quad, and \\{ \\} \\$. In a JavaScript string every
+   backslash is written twice: '$a\\;b$' (with one, JavaScript drops it and the label shows ';').
    Not possible: fractions stacked, roots with a bar, accents (hat, bar, tilde), bold, matrices.
    An unknown command is an error (the phone check reports it). Text outside dollars is plain.
    Put heavier notation into the caption, which KaTeX typesets.
@@ -355,8 +358,16 @@
         else if (ORD[name]) { push(ORD[name], false, lv); last = 'ord'; }
         else if (name in SPACE) push(SPACE[name], false, lv);
         else if (name === 'mathbb') { push(arg().split('').map(ch => BB[ch] || ch).join(''), false, lv); last = 'ord'; }
-        else if (/^(text|textrm|mathrm|operatorname)$/.test(name)) { push(arg(), false, lv); last = 'ord'; }
-        else if (name === 'sqrt') { push('√', false, lv); sub(arg(), lv); last = 'ord'; }
+        else if (name === 'mathcal') { push(arg(), 'cal', lv); last = 'ord'; }
+        else if (/^(text|textrm|mathrm|operatorname)$/.test(name)) {
+          push(arg(), false, lv); last = 'ord';
+          // an operator name is followed by a thin space before its argument, as in TeX ($\operatorname{asinh} x$)
+          if (name === 'operatorname') { let j = i; while (src[j] === ' ') j++; if (/[A-Za-z0-9\\]/.test(src[j] || '')) push('\u2009', false, lv); }
+        }
+        else if (name === 'sqrt') {   // no bar: a longer argument goes in brackets, √(4p(1−p)k)
+          const a = arg(), one = /^\s*(\\[A-Za-z]+|[^\s])\s*$/.test(a);
+          push(one ? '√' : '√(', false, lv); sub(a, lv); if (!one) push(')', false, lv); last = 'ord';
+        }
         else if (name === 'frac') { const a = arg(), b = arg(); sub(a, lv); push('/', false, lv); sub(b, lv); last = 'ord'; }
         else if ('{}$%&#_'.includes(name)) { push(name, false, lv); last = name === '{' ? 'open' : 'ord'; }
         else throw new Error('label "' + src + '": \\' + name + ' is not possible in a figure label (livefig.js, section 5)');
@@ -408,7 +419,7 @@
     for (const r of parseLabel(s)) {
       const sp = document.createElement('span');
       sp.textContent = r.t;
-      if (!r.plain) sp.className = r.v ? 'lf-m lf-v' : 'lf-m';
+      if (!r.plain) sp.className = r.v === 'cal' ? 'lf-m lf-c' : r.v ? 'lf-m lf-v' : 'lf-m';
       if (r.sm) { sp.classList.add('lf-s'); sp.style.top = (r.sh / 0.78).toFixed(3) + 'em'; }
       if (r.grp !== undefined && base[r.grp] === undefined) base[r.grp] = r.sh;
       if (r.back !== undefined && spans[r.back]) {
@@ -440,7 +451,8 @@
     for (const r of parseLabel(s)) {
       const ts = document.createElementNS(NS, 'tspan');
       ts.textContent = r.t;
-      if (r.v) { ts.setAttribute('font-family', 'KaTeX_Math'); ts.setAttribute('font-style', 'italic'); }
+      if (r.v === 'cal') ts.setAttribute('font-family', 'KaTeX_Caligraphic');
+      else if (r.v) { ts.setAttribute('font-family', 'KaTeX_Math'); ts.setAttribute('font-style', 'italic'); }
       if (r.sm) ts.setAttribute('font-size', small);
       let dx = 0;
       if (prev && prev.grp !== undefined && on[prev.grp] !== undefined && r.grp !== prev.grp) dx += Math.max(0, width[on[prev.grp]] - width[prev.grp]);
@@ -886,6 +898,7 @@ figure.live.lf-ready .live-note{display:none}
 .lf-handle:focus-visible circle.lf-hit{stroke:var(--fg);stroke-width:1.5;stroke-dasharray:3 3}
 .lf-m{font-family:KaTeX_Main,Georgia,serif;font-style:normal}
 .lf-v{font-family:KaTeX_Math,KaTeX_Main,Georgia,serif;font-style:italic}
+.lf-c{font-family:KaTeX_Caligraphic,KaTeX_Main,Georgia,serif;font-style:normal}
 .lf-s{font-size:max(13px,.78em);position:relative;line-height:0}
 .lf-stack{display:inline-flex;flex-direction:column;vertical-align:.6em;font-size:max(13px,.78em);line-height:1.05}
 .lf-stack>span{display:block}
