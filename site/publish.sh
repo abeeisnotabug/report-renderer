@@ -22,14 +22,12 @@ for page in basics/survival basics/gp-ou-crash-course basics/radon-nikodym-repor
 done
 
 # Stochastik: the Stochastik II lecture companions (2026/27, one page per finished chapter) ->
-# stochastik/stochastik2/<page>.html, the Stochastik III crash course (built on the 2022/23
-# lecture) -> stochastik/stochastik3/crash-course.html
+# stochastik/stochastik2/<page>.html
 stoch="$HOME/Documents/Ausbildung/Mathe/8. Semester/Stochastik Perkowski"
 mkdir -p "$stage/stochastik/stochastik2" "$stage/stochastik/stochastik3"
 for page in ch1-conditional-expectation ch2-construction; do
   cp "$stoch/26-WS-Stoch2/companion/$page.html" "$stage/stochastik/stochastik2/$page.html"
 done
-cp "$stoch/companion/22-23-stoch3-crash-course.html" "$stage/stochastik/stochastik3/crash-course.html"
 # the Stochastik III chapter 1 companion (Claude's page, theme: fsu, interactive figures)
 cp "$stoch/25-WS-Stoch3/companion/ch1-gaussian-processes-Claude-fsu.html" "$stage/stochastik/stochastik3/ch1-gaussian-processes-Claude-fsu.html"
 
