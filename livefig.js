@@ -177,7 +177,7 @@
    - Size: the figure takes the column's width (408 px on a phone, at most 800 px on a laptop);
      each panel keeps its aspect. Text is 15 px on a phone and 17 px wider (ticks 13 and 15 px,
      sub- and superscripts at least 13 px). Keep labels short: a phone has room for about
-     35 characters across.
+     55 characters across.
    - Seeds: every random number comes from L.rng with a fixed seed.
    - Every interactive figure has a closed fold "How it is computed" right after it.
    - Check: node phone-check.js page.html moves every slider to its ends, flips every switch,

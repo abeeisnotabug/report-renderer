@@ -398,7 +398,7 @@ the layers the reader opens on demand.
   `fig.cap`; in Markdown, `![caption](fig-name.svg)`. The drawing's code stays off the page.
   - Labels are LaTeX maths in the page's notation, 10 pt (standalone's default).
   - Size: the renderer scales a TikZ figure so that its 10 pt labels show at the size of the
-    text, which is set in the same Computer Modern, and centres it. Draw it 7 to 8 cm wide: then
+    text, which is set in the same Computer Modern, and centres it. Draw it 7.5 to 8.4 cm wide: then
     it fills a phone's width, and about half the column on a laptop. A wider figure shrinks on
     the phone, and its labels with it.
   - Dark mode: see "Dark mode" below.
@@ -452,7 +452,7 @@ the layers the reader opens on demand.
   colour, muted, rule, background); never a literal colour. The figure then follows the theme and
   dark mode by itself.
 - **Size.** The figure fills the column (408 px on a phone) and keeps each panel's aspect; text
-  is at least 13 px. Labels short: about 35 characters fit across a phone.
+  is at least 13 px. Labels short: about 55 characters fit across a phone.
 - **Labels** take a small part of TeX between dollars (italic letters, sub- and superscripts,
   Greek, relations); heavier notation goes into the caption, which KaTeX typesets.
 - **Seeds.** Every random number comes from a fixed seed, so the figure is the same at every
