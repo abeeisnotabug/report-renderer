@@ -69,7 +69,11 @@ Perkowski's Stochastik II, winter 2026/27: one page per finished chapter of the 
 
 ### Stochastik III {#stochastik-iii}
 
-- [Chapter 1 companion](stochastik/stochastik3/ch1-gaussian-processes-Claude-fsu.html): Gaussian processes, pre-Brownian motion and white noise (Galeati, 2024/25), with interactive figures; light and dark follow the phone's setting.
+Chapter 1 of Galeati's notes (2024/25): Gaussian processes, pre-Brownian motion and white noise,
+with interactive figures. Two versions of the same companion:
+
+- [Chapter 1 companion, Claude's version](stochastik/stochastik3/ch1-gaussian-processes-Claude-fsu.html)
+- [Chapter 1 companion, Gemini's version](stochastik/stochastik3/ch1-gaussian-processes-Gemini-fsu.html)
 
 ## CCFA and LST-R {#ccfa}
 
