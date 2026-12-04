@@ -1,5 +1,5 @@
-// Opens a rendered page in WebKit at iPhone width (393 px), opens every fold, and prints:
-// scrollW (page width; 393 means no sideways scroll), items, scrollingDisplays (items whose
+// Opens a rendered page in WebKit at iPhone width (440 px), opens every fold, and prints:
+// scrollW (page width; 440 means no sideways scroll), items, scrollingDisplays (items whose
 // display formulas scroll), uses (each item's "Uses" list), deadLocal (links to anchors missing
 // on the page), crossPage (links to anchors on other pages, to check by hand), and script errors.
 // On a page with interactive figures (livefig.js) it also prints, under "live": the number of
@@ -14,7 +14,7 @@
 const { webkit } = require('/opt/homebrew/lib/node_modules/playwright');
 (async () => {
   const b = await webkit.launch();
-  const p = await b.newPage({ viewport: { width: 393, height: 852 }, deviceScaleFactor: 2 });
+  const p = await b.newPage({ viewport: { width: 440, height: 956 }, deviceScaleFactor: 2 });
   const errs = []; p.on('pageerror', e => errs.push(String(e)));
   await p.goto('file://' + process.argv[2]); await p.waitForTimeout(1500);
   await p.evaluate(() => document.querySelectorAll('details').forEach(d => d.open = true));

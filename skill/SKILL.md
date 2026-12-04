@@ -288,8 +288,8 @@ labels in bold, **(a)**; `STYLE.md`, "Part labels in bold"). A warning that an i
 layer.
 
 B2. Phone check: `NODE_PATH=$(npm root -g) node ~/Documents/Works/report-renderer/phone-check.js
-/absolute/path/report.html`. It opens the page in WebKit at 393 px with every fold open. Fix
-until the page width is 393, no display formula scrolls, and no local link is dead. A formula
+/absolute/path/report.html`. It opens the page in WebKit at 440 px with every fold open. Fix
+until the page width is 440, no display formula scrolls, and no local link is dead. A formula
 that scrolls is split as `STYLE.md` says (aligned rows, short rows), never broken by hand.
 
 B3. Read the "Uses:" lines in the phone check's output: each item should list what it really

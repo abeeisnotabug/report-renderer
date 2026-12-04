@@ -24,7 +24,7 @@ names no lecture, course or theorem number. (A lecture companion cites its own l
 
 ## Reading
 
-- The product is one self-contained HTML page per report, read in Safari on a phone (393 px wide)
+- The product is one self-contained HTML page per report, read in Safari on a phone (440 px wide)
   and in a browser on a laptop. No PDF.
 - Render with `render.sh path/to/report.md`. R Markdown reports are first knitted to `.md` with
   `knitr::knit()`, run from the report's folder.
@@ -451,7 +451,7 @@ the layers the reader opens on demand.
 - **Colours** only by the theme's names (six series colours a to f with their fills, the text
   colour, muted, rule, background); never a literal colour. The figure then follows the theme and
   dark mode by itself.
-- **Size.** The figure fills the column (361 px on a phone) and keeps each panel's aspect; text
+- **Size.** The figure fills the column (408 px on a phone) and keeps each panel's aspect; text
   is at least 13 px. Labels short: about 35 characters fit across a phone.
 - **Labels** take a small part of TeX between dollars (italic letters, sub- and superscripts,
   Greek, relations); heavier notation goes into the caption, which KaTeX typesets.

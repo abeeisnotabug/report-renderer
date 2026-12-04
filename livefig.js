@@ -174,7 +174,7 @@
      differ between themes (slot a is blue in the default theme, magenta in fsu), so a caption
      names a mark by what it is ("the shaded area", "the dashed line") or by the legend, never
      by its hue.
-   - Size: the figure takes the column's width (361 px on a phone, at most 800 px on a laptop);
+   - Size: the figure takes the column's width (408 px on a phone, at most 800 px on a laptop);
      each panel keeps its aspect. Text is 15 px on a phone and 17 px wider (ticks 13 and 15 px,
      sub- and superscripts at least 13 px). Keep labels short: a phone has room for about
      35 characters across.
