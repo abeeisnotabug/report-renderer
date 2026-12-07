@@ -38,6 +38,8 @@ ccfa="$HOME/Documents/Works/FSU Jena/Projekte/Tobi/CCFA and LST-R/reports"
 mkdir -p "$stage/ccfa"
 cp "$ccfa/cc-in-lstr/cc-in-lstr.html" "$stage/ccfa/cc-in-lstr.html"
 cp "$ccfa/../talks/cc-lstr-v3/cc-lstr-talk.html" "$stage/ccfa/cc-lstr-talk.html"
+# the Paper 3 topic introduction, Claude's version (the name keeps the mark "claude"; RMB, 2026-12-07)
+cp "$ccfa/paper3-guide-claude/paper3-guide-claude.html" "$stage/ccfa/paper3-guide-claude.html"
 
 chmod -R a+rX "$stage"
 rsync -a --delete "$stage/" li53vet@scotty.ads.uni-jena.de:/home/FSUJENA/li53vet/ShinyApps/reports/

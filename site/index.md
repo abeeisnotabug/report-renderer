@@ -89,3 +89,8 @@ Background for the paper "A Latent State–Trait Perspective on Cross-Classified
   definitions, what follows and the open choice of the context; appendix A on what a fitted CC
   model reports, appendix B on further topics. Arrow keys step, S opens the presenter view, D
   switches light and dark.
+- [Paper 3 guide, Claude's version: the CC-FA model as an LST-R model](ccfa/paper3-guide-claude.html):
+  everything needed to write Paper 3, from the one-person experiment and the crossed design through
+  the components, the CC model and the TSO model, what one study can and cannot tell, the related
+  models and extensions, to the design, the models and the pitfalls of the illustration; with
+  interactive figures.
