@@ -22,7 +22,7 @@ that may differ from the source, anything you are unsure of) goes to RMB.
 
 ## What you read
 
-R1. `~/Documents/Works/report-renderer/STYLE.md` and `skill/<lecture | paper>-companion.md` in
+R1. `~/Developer/report-renderer/STYLE.md` and `skill/<lecture | paper>-companion.md` in
 the same folder, `contract-<PAGE>.md` (its check list is for you), `items-<PAGE>.txt` (every numbered statement
 of the source and its item), the writers' notes
 `notes-<PAGE>-*.md`, the figure workers' notes `figs-<PAGE>/notes-*.md`, the reports of the two

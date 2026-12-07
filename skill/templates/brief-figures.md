@@ -31,9 +31,9 @@ mathematically or cannot work as specified, do the closest correct thing and say
 
 ## What you read
 
-R1. In full: in `~/Documents/Works/report-renderer/STYLE.md` the sections "Figures, examples,
+R1. In full: in `~/Developer/report-renderer/STYLE.md` the sections "Figures, examples,
 tables, code" and "Figures and plots" (with "Interactive figures"); the comment at the top of
-`~/Documents/Works/report-renderer/livefig.js` (how a figure script is written); the lines on
+`~/Developer/report-renderer/livefig.js` (how a figure script is written); the lines on
 interactive figures at the top of `layers.lua`.
 
 R2. From the page's source (W1): the notation section (or the notation in `plan.md`), and for
@@ -63,8 +63,8 @@ grids fine enough that what the figure claims is visible.
 
 D3. Check your figures on a test page in `figs-<PAGE>/`: `test-<K>.Rmd` = a YAML header with a
 `title`, `layered: true` and `theme: fsu`, then your fragments in order. From that folder:
-`Rscript -e 'knitr::knit("test-<K>.Rmd")'`, `~/Documents/Works/report-renderer/render.sh test-<K>.md`,
-`NODE_PATH=$(npm root -g) node ~/Documents/Works/report-renderer/phone-check.js "$PWD/test-<K>.html"`
+`Rscript -e 'knitr::knit("test-<K>.Rmd")'`, `~/Developer/report-renderer/render.sh test-<K>.md`,
+`NODE_PATH=$(npm root -g) node ~/Developer/report-renderer/phone-check.js "$PWD/test-<K>.html"`
 (it also moves every control to its ends, in light and dark mode). Fix every warning, error and
 overflow. Do not read images of the result: the conductor looks at the figures at the end
 (SKILL.md Mc7).

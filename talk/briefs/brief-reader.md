@@ -39,7 +39,7 @@ planned minutes, and "done" on its last line. Delete the screenshots and sheets 
 ## Limits
 
 L1. Read only this brief, the files named in it, this folder and
-`~/Documents/Works/report-renderer`. Write only in this folder. No git. No memory or note files
+`~/Developer/report-renderer`. Write only in this folder. No git. No memory or note files
 outside this folder. No subagents, other models or web search. No package installs.
 
 L2. <The project's data rules, verbatim.>

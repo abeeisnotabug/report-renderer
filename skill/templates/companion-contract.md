@@ -11,8 +11,8 @@ comment. The template holds only wording that every run shares. -->
 
 W1. RMB wants a **<lecture | paper> companion**: a layered HTML page that goes with <the
 lecture's notes, result by result, with the exercises | the paper, in its order>. The rules for
-every report are in `~/Documents/Works/report-renderer/STYLE.md`; what differs for this type is in
-`~/Documents/Works/report-renderer/skill/<lecture | paper>-companion.md`; the workflow is
+every report are in `~/Developer/report-renderer/STYLE.md`; what differs for this type is in
+`~/Developer/report-renderer/skill/<lecture | paper>-companion.md`; the workflow is
 `skill/SKILL.md` in the same folder. [lecture: RMB does not approve an outline, because the page
 follows the lecture.] [paper: RMB's request for this page: "<RMB's words>".]
 
@@ -29,7 +29,7 @@ transcript is unclear, record it in your done file; do not guess.
 ## What you read
 
 R1. In full: `STYLE.md`, `skill/<lecture | paper>-companion.md`, `skill/SKILL.md`, the markup
-description at the top of `~/Documents/Works/report-renderer/layers.lua` (up to the first
+description at the top of `~/Developer/report-renderer/layers.lua` (up to the first
 function), `skill/demo/demo.md` (the markup of each device), and every note in `sources/notes/`
 (who RMB is and the decisions for this run).
 

@@ -11,8 +11,8 @@ and delete the other, delete text in [...] that does not apply, and delete this 
 
 W1. RMB wants a **<lecture | paper> companion**: a layered HTML page that goes with <the
 lecture's notes, result by result, with the exercises | the paper, in its order>. The rules for
-every report are in `~/Documents/Works/report-renderer/STYLE.md`; what differs for this type is
-in `~/Documents/Works/report-renderer/skill/<lecture | paper>-companion.md`.
+every report are in `~/Developer/report-renderer/STYLE.md`; what differs for this type is
+in `~/Developer/report-renderer/skill/<lecture | paper>-companion.md`.
 
 W2. An earlier session wrote the contract of page `<PAGE>`. You are writer <K> of <N> for this
 page; the writers work one after another, and a reader then checks the whole page. Your file
@@ -30,7 +30,7 @@ one is wrong, keep it and report it in your notes.
 ## What you read
 
 R1. In full: `STYLE.md`, `skill/<lecture | paper>-companion.md`, the markup description at the
-top of `~/Documents/Works/report-renderer/layers.lua` (up to the first function),
+top of `~/Developer/report-renderer/layers.lua` (up to the first function),
 `skill/demo/demo.md` (copy markup, never text or placement), every note in `sources/notes/`,
 `contract-<PAGE>-<K>.md`, `header-<PAGE>.Rmd`, and the parts of this page already written
 (`part-<PAGE>-<j>.Rmd` for every j below <K>; none if <K> is 1).
@@ -67,7 +67,7 @@ sections, write one line `<!-- live: <id> -->` exactly at its place (after an it
 `:::`, before an item, or, for a figure item of the source, inside the item after the caption you
 copied); a later stage replaces it by the figure. Static TikZ figures only for structures with no
 parameter (maps, diagrams), as the contract gives them: `fig-<PAGE>-<name>.tex`, compiled with
-`~/Documents/Works/report-renderer/tikz2svg.sh`. Write no `::: need` and no `::: {.punch ...}`
+`~/Developer/report-renderer/tikz2svg.sh`. Write no `::: need` and no `::: {.punch ...}`
 blocks: a later stage writes them for every item.
 [lecture: Exercises with the task, a Hint fold that names the property needed and not the
 mechanism, and the solution fold the contract names (Lc6); slips in a "Slip in the notes" or
@@ -82,8 +82,8 @@ them.
 D4. **Check your part on the page.** Make `test-<PAGE>-<K>.Rmd`: `header-<PAGE>.Rmd`, then the
 parts of this page written so far, yours last. From this folder:
 `Rscript -e 'knitr::knit("test-<PAGE>-<K>.Rmd")'`, then
-`~/Documents/Works/report-renderer/render.sh test-<PAGE>-<K>.md`, then
-`NODE_PATH=$(npm root -g) node ~/Documents/Works/report-renderer/phone-check.js "$PWD/test-<PAGE>-<K>.html"`.
+`~/Developer/report-renderer/render.sh test-<PAGE>-<K>.md`, then
+`NODE_PATH=$(npm root -g) node ~/Developer/report-renderer/phone-check.js "$PWD/test-<PAGE>-<K>.html"`.
 Fix every renderer warning and phone-check finding in your part; build again only after a round
 of fixes, not after each one. Links to later parts or other pages may be missing; list them.
 Read the "Uses:" lines of your items. Then delete `test-<PAGE>-<K>.*`; keep your fragment and

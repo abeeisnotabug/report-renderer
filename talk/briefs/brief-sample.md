@@ -26,7 +26,7 @@ the deck.
 
 ## What you do
 
-D1. Read in full: the talk-writing skill (`~/Documents/Works/report-renderer/talk/SKILL.md`), the
+D1. Read in full: the talk-writing skill (`~/Developer/report-renderer/talk/SKILL.md`), the
 comments at the top of `kit/engine.js`, `kit/live.js` and `kit/lib.js` in the same folder, and
 every source.
 
@@ -54,7 +54,7 @@ D2g. the files and who builds which slides, and the checks each live slide needs
 
 D2h. the planned minutes, adding up to <minutes>.
 
-D3. Copy `~/Documents/Works/report-renderer/talk/starter/` to `<deck folder>/`, fill
+D3. Copy `~/Developer/report-renderer/talk/starter/` to `<deck folder>/`, fill
 `config.json`, and build two or three sample slides that represent the deck: <for example the
 running example, one typical slide, the densest result slide>. Put each into the slides file
 `plan.md` assigns it to. Build them completely, with pictures, live controls and notes, so that
@@ -83,7 +83,7 @@ represent the deck, the checks' results, open questions for RMB, and "done" on i
 ## Limits
 
 L1. Read only this brief, the files named in it, this folder and
-`~/Documents/Works/report-renderer`. Write only in this folder. Do not edit the kit
+`~/Developer/report-renderer`. Write only in this folder. Do not edit the kit
 (`talk/kit/`). No git. No memory or note files outside this folder. No subagents, other models
 or web search. No network at build or run time; no package installs.
 

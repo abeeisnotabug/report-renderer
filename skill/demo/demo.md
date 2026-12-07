@@ -9,7 +9,7 @@ layered: true
 placeholders. Its order, its section titles, its number of sections and its words are not a
 model: a report's structure comes from RMB's request and the approved outline (H1). Copy a
 device's markup, never its text or its place on this page.
-Build: ~/Documents/Works/report-renderer/render.sh demo.md -->
+Build: ~/Developer/report-renderer/render.sh demo.md -->
 
 This page shows the markup of each teaching device of a report once, with placeholders: symbols $A$, $B$, $C$ and slots in square brackets. Its order and its section titles are not a model for a report; each section shows one device.
 

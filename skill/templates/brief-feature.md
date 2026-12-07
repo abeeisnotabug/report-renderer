@@ -1,12 +1,12 @@
 <!-- Template: one headless session that adds a feature to the shared report renderer
-(~/Documents/Works/report-renderer). Copy into the work folder as brief-feature.md, fill every
+(~/Developer/report-renderer). Copy into the work folder as brief-feature.md, fill every
 <...>, delete text in [...] that does not apply, and delete this comment. One feature per session. -->
 
 # Brief: add <feature, a few words> to the report renderer
 
 ## Why
 
-W1. RMB renders every report with one shared renderer, `~/Documents/Works/report-renderer`
+W1. RMB renders every report with one shared renderer, `~/Developer/report-renderer`
 (`render.sh` -> `render.mjs`, the pandoc filter `layers.lua`, `layers.css`, `layers.js`, the
 checks `phone-check.js` and `page-text.mjs`; how reports look and are written: `STYLE.md`).
 RMB is a mathematician and statistician who knows R well but not web programming: every

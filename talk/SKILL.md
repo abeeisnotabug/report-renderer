@@ -1,6 +1,6 @@
 ---
 name: talk-writing
-description: Make or change an HTML talk deck with RMB's talk kit (~/Documents/Works/report-renderer/talk): slides with steps, animated pictures, live sliders, presenter view with bullet notes, light and dark FSU themes, one self-contained HTML file. Use when the user asks for a talk, a presentation, slides or a deck (without naming PowerPoint), or for changes to a deck built with this kit. Covers the deck folder, the build and checks, the rules for slides and notes, how a talk is made in stages, and publishing.
+description: Make or change an HTML talk deck with RMB's talk kit (~/Developer/report-renderer/talk): slides with steps, animated pictures, live sliders, presenter view with bullet notes, light and dark FSU themes, one self-contained HTML file. Use when the user asks for a talk, a presentation, slides or a deck (without naming PowerPoint), or for changes to a deck built with this kit. Covers the deck folder, the build and checks, the rules for slides and notes, how a talk is made in stages, and publishing.
 ---
 
 # Making a talk
@@ -41,7 +41,7 @@ are optional; a part slide's route takes any number of items.
 D3. `anim-*.js` (pictures), `live-*.js` (live controls), optional `style.css` and `assets/`
 (files used as `asset:NAME`).
 
-D4. Build: `node ~/Documents/Works/report-renderer/talk/build.mjs <deck folder>` writes
+D4. Build: `node ~/Developer/report-renderer/talk/build.mjs <deck folder>` writes
 `<deck folder>.html` next to the folder. The build fails on a step index beyond `data-steps`, a
 missing notes list for a state, notes written as paragraphs, a formula error, a fixed colour in
 a formula, or a URL in the output. It prints slides, states, note words and planned minutes.
@@ -142,7 +142,7 @@ resets; the keys;
 K1e. the talk's own number test, if it has live numbers.
 
 K2. Look at the pictures, slide by slide, as contact sheets:
-`magick montage -font ~/Documents/Works/report-renderer/talk/kit/assets/RobotoCondensed-Regular.ttf <shots>/s05-*.png -tile 4x -geometry 640x360+8+8 sheet.png`.
+`magick montage -font ~/Developer/report-renderer/talk/kit/assets/RobotoCondensed-Regular.ttf <shots>/s05-*.png -tile 4x -geometry 640x360+8+8 sheet.png`.
 Delete the `*-shots-*` folders afterwards.
 
 ## Stages
@@ -171,12 +171,12 @@ overflow, a typo, a broken step) and lists the rest for RMB. Template: `briefs/b
 Sg4. **Blind review** (optional). After the reader, the conductor offers RMB a blind review, with
 its approximate cost and the run's usage (big-tasks, "Blind review", Bl1 ...). One fresh Sonnet
 session sees only what the audience sees, screenshots of every state and the notes per state
-(`node ~/Documents/Works/report-renderer/talk/notes-dump.mjs <deck folder> notes.txt`), reads
+(`node ~/Developer/report-renderer/talk/notes-dump.mjs <deck folder> notes.txt`), reads
 strictly in order and writes `blind-review.md` slide by slide. Template: `briefs/brief-blind.md`.
 
 Sg5. Fill the templates' placeholders from the request and the sources. Do not reuse an earlier
 talk's briefs. Run each stage headless in an ignored work folder next to the talk, with
-`~/Documents/Works/report-renderer/skill/templates/run-stage.sh`. Its stage names are a
+`~/Developer/report-renderer/skill/templates/run-stage.sh`. Its stage names are a
 report's: for a talk, set its stages to `sample` (`brief-sample.md`, done-file
 `notes-sample.md`), `build` and `reader`.
 
@@ -185,5 +185,5 @@ Sg6. Costs of earlier runs: big-tasks, its measured facts. Log each new run's co
 
 ## Publishing
 
-Pu1. The group server: `~/Documents/Works/report-renderer/site/publish.sh` (VPN needed). Add the
+Pu1. The group server: `~/Developer/report-renderer/site/publish.sh` (VPN needed). Add the
 talk's HTML to the project's page list there and a line to `site/index.md`, then run it.

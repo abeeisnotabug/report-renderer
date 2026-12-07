@@ -59,7 +59,7 @@ CFG="${CFG_OVERRIDE:-$HOME/.claude-second}"   # account the stages start on
 OTHER_CFG="$HOME/.claude"; [[ "$CFG" == "$HOME/.claude" ]] && OTHER_CFG="$HOME/.claude-second"
 source "$D/run.conf" || exit 1
 source "$D/runlib.sh" || exit 1
-RENDERER="$HOME/Documents/Works/report-renderer"
+RENDERER="$HOME/Developer/report-renderer"
 CODEX_WAIT="$HOME/.agent-skills-shared/big-tasks/scripts/codex_turn_wait.sh"
 
 stage_as() {  # stage_as <model> <name> <brief> <done file>

@@ -8,8 +8,8 @@ Fill every <...>, delete text in [...] that does not apply, and delete this comm
 W1. <n> writers have written one part each of a topic introduction (a report that reads like a
 textbook chapter) on <topic>: `part-1.Rmd` to `part-<n>.Rmd` in this folder, with their notes
 `notes-1.md` to `notes-<n>.md`. The contract they followed is `outline.md` and `plan.md` (RMB did not read these; RMB approved
-part 1 as a sample, and its corrections are in them); the rules are in `~/Documents/Works/report-renderer/STYLE.md`, and what
-differs for this type in `~/Documents/Works/report-renderer/skill/topic-introduction.md`. Their source is
+part 1 as a sample, and its corrections are in them); the rules are in `~/Developer/report-renderer/STYLE.md`, and what
+differs for this type in `~/Developer/report-renderer/skill/topic-introduction.md`. Their source is
 `sources/<source report>`, a checked report.
 
 W2. You make the parts one page and check it. Writers working one after another drift: in
@@ -18,8 +18,8 @@ bottom, and every element must serve its node of the outline (rule H3).
 
 ## What you read
 
-R1. In full: `~/Documents/Works/report-renderer/STYLE.md`, `topic-introduction.md`, the markup
-description at the top of `~/Documents/Works/report-renderer/layers.lua`, `outline.md`,
+R1. In full: `~/Developer/report-renderer/STYLE.md`, `topic-introduction.md`, the markup
+description at the top of `~/Developer/report-renderer/layers.lua`, `outline.md`,
 `plan.md` (its check list is for you), the notes, the parts, and the notes in `sources/notes/`.
 Parts of `sources/<source report>` where you need to check a claim.
 
@@ -49,8 +49,8 @@ page (`figures-page.md` says which were placed) and no marker `<!-- live: ... --
 not edit the figure scripts in `live/`; a problem with a figure goes into your report.
 
 D5. **Build and check.** From this folder: `Rscript -e 'knitr::knit("<report name>.Rmd")'`,
-then `~/Documents/Works/report-renderer/render.sh <report name>.md`, then
-`NODE_PATH=$(npm root -g) node ~/Documents/Works/report-renderer/phone-check.js "$PWD/<report name>.html"`.
+then `~/Developer/report-renderer/render.sh <report name>.md`, then
+`NODE_PATH=$(npm root -g) node ~/Developer/report-renderer/phone-check.js "$PWD/<report name>.html"`.
 Fix every renderer warning and every phone-check finding [except links to other reports, which
 resolve after the move]. Read the "Uses:" lines: each item lists what it really uses.
 

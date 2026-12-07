@@ -22,7 +22,7 @@ your reading tool allows; do not re-read your part after editing it; collect the
 section and apply corrections that sit close together in one Edit.
 
 R1. `part-<PAGE>-<K>.Rmd` in full. Keep its markup (fenced divs, item ids, folds) as it is; read the
-markup description at the top of `~/Documents/Works/report-renderer/layers.lua` only if you add or
+markup description at the top of `~/Developer/report-renderer/layers.lua` only if you add or
 rewrite markup.
 
 R2. From `sources/transcripts/`: exactly the files and line ranges that the section "Your part"

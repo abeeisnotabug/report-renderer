@@ -10,7 +10,7 @@ comment. One session per page; pages side by side or one after another. -->
 ## Why this task exists
 
 W1. RMB has a finished <lecture | paper> companion, rendered with RMB's report renderer
-(`~/Documents/Works/report-renderer`). Its body is `part-<PAGE>-1.Rmd` in this folder (its YAML
+(`~/Developer/report-renderer`). Its body is `part-<PAGE>-1.Rmd` in this folder (its YAML
 header is `header-<PAGE>.Rmd`; the page as it was is `before-<PAGE>.Rmd`). Its content stays: the
 statements, the steps, the solutions and the slip folds are checked and are not your task. The
 rules have changed since it was written, and you bring the page up to them in three points:
@@ -32,10 +32,10 @@ check the result. Do not write need lines, punches or figure code yourself.
 
 ## What you read
 
-R1. In full: in `~/Documents/Works/report-renderer/STYLE.md` the sections "Figures, examples,
+R1. In full: in `~/Developer/report-renderer/STYLE.md` the sections "Figures, examples,
 tables, code", "Figures and plots" (with "Interactive figures") and "Page";
-`~/Documents/Works/report-renderer/skill/<lecture | paper>-companion.md`; the markup
-description at the top of `~/Documents/Works/report-renderer/layers.lua` (up to the first
+`~/Developer/report-renderer/skill/<lecture | paper>-companion.md`; the markup
+description at the top of `~/Developer/report-renderer/layers.lua` (up to the first
 function).
 
 R2. `part-<PAGE>-1.Rmd`, top to bottom, once (it is long: read it in pieces with offset and
@@ -99,8 +99,8 @@ error, report it in your notes, do not fix it.
 
 D8. **Check.** Make `test-<PAGE>.Rmd` = `header-<PAGE>.Rmd` and the part; from this folder:
 `Rscript -e 'knitr::knit("test-<PAGE>.Rmd")'`,
-`~/Documents/Works/report-renderer/render.sh test-<PAGE>.md`,
-`NODE_PATH=$(npm root -g) node ~/Documents/Works/report-renderer/phone-check.js "$PWD/test-<PAGE>.html"`.
+`~/Developer/report-renderer/render.sh test-<PAGE>.md`,
+`NODE_PATH=$(npm root -g) node ~/Developer/report-renderer/phone-check.js "$PWD/test-<PAGE>.html"`.
 Fix what your edits broke (markers are HTML comments and render as nothing). Then delete
 `test-<PAGE>.*`.
 

@@ -3,8 +3,8 @@ after the reader). Run only if RMB said yes. Fill every <...> and delete this co
 Sonnet session, high effort, second account, tools Read and Write only. The review folder holds
 only what the audience sees and hears: the screenshots and `notes.txt`. Make them first, with
 scripts, not by hand:
-  THEME=light NODE_PATH=$(npm root -g) node ~/Documents/Works/report-renderer/talk/shoot.mjs <deck>.html
-  node ~/Documents/Works/report-renderer/talk/notes-dump.mjs <deck folder> <review folder>/notes.txt
+  THEME=light NODE_PATH=$(npm root -g) node ~/Developer/report-renderer/talk/shoot.mjs <deck>.html
+  node ~/Developer/report-renderer/talk/notes-dump.mjs <deck folder> <review folder>/notes.txt
 then copy `<deck>-shots-light/` into the review folder and delete the other files of the shoot
 (overview, presenter views, report.txt). The persona is the audience description of the talk's
 own brief. -->

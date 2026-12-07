@@ -15,8 +15,8 @@ then drop the setup chunk.
 
 Build, from the report's folder:
 Rscript -e 'knitr::knit("report.Rmd")'
-~/Documents/Works/report-renderer/render.sh report.md
-NODE_PATH=$(npm root -g) node ~/Documents/Works/report-renderer/phone-check.js "$PWD/report.html"
+~/Developer/report-renderer/render.sh report.md
+NODE_PATH=$(npm root -g) node ~/Developer/report-renderer/phone-check.js "$PWD/report.html"
 -->
 
 ```{r setup, include=FALSE}

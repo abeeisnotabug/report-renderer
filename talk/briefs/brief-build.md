@@ -17,7 +17,7 @@ W2. The audience: <one line from the sample brief>.
 
 ## What you do
 
-D1. Read in full: the talk-writing skill (`~/Documents/Works/report-renderer/talk/SKILL.md`), the
+D1. Read in full: the talk-writing skill (`~/Developer/report-renderer/talk/SKILL.md`), the
 comments at the top of `kit/engine.js`, `kit/live.js` and `kit/lib.js`, `plan.md`, the sample
 slides and their notes, and the sources `plan.md` names.
 
@@ -52,7 +52,7 @@ RMB must decide, and "done" on its last line.
 ## Limits
 
 L1. Read only this brief, the files named in it, this folder and
-`~/Documents/Works/report-renderer`. Write only in this folder. Do not edit the kit (`talk/kit/`);
+`~/Developer/report-renderer`. Write only in this folder. Do not edit the kit (`talk/kit/`);
 report a kit problem in your notes. No git. No memory or note files outside this folder. No
 subagents, other models or web search. No network at build or run time; no package installs.
 

@@ -1,6 +1,6 @@
 // build.mjs: builds one self-contained HTML talk from a deck folder and the kit (kit/).
 //
-//   node ~/Documents/Works/report-renderer/talk/build.mjs path/to/my-talk [out.html]
+//   node ~/Developer/report-renderer/talk/build.mjs path/to/my-talk [out.html]
 //
 // The deck folder holds:
 //   config.json     title, kicker, shortTitle, subtitle, author, affiliation, date, lang,

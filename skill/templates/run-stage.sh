@@ -34,7 +34,7 @@ CFG="${CFG_OVERRIDE:-$HOME/.claude-second}"   # account the stages start on
 OTHER_CFG="$HOME/.claude"         # account offered at a usage limit
 source "$D/runlib.sh" || exit 1
 waste_gate "${0:t}" || exit 1
-RENDERER="$HOME/Documents/Works/report-renderer"
+RENDERER="$HOME/Developer/report-renderer"
 SPLICE="$RENDERER/tools/figures-splice.py"
 : ${FIGS_PER_WORKER:=3}
 : ${MODEL_FIGURES:=claude-opus-5-5}   # interactive figures (big-tasks measured facts, 2026-11-25)

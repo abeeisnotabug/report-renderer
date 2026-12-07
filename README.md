@@ -8,7 +8,7 @@ display formulas that break by fixed rules on narrow screens. How reports look a
 ## Use
 
 ```bash
-~/Documents/Works/report-renderer/render.sh path/to/report.md
+~/Developer/report-renderer/render.sh path/to/report.md
 ```
 
 writes `path/to/report.html`. Needs pandoc and Node; KaTeX (pinned in `package.json`) is
@@ -18,7 +18,7 @@ Every project uses this one copy; projects keep no renderer of their own. Where 
 (e.g. in a fresh cloud session):
 
 ```bash
-git clone https://github.com/abeeisnotabug/report-renderer ~/Documents/Works/report-renderer
+git clone https://github.com/abeeisnotabug/report-renderer ~/Developer/report-renderer
 ```
 
 ## Files
@@ -40,7 +40,7 @@ git clone https://github.com/abeeisnotabug/report-renderer ~/Documents/Works/rep
 | `tools/` | Scripts used around report runs: `figures-splice.py` (cuts a companion's figure list for the figure workers, then puts their fragments at the markers `<!-- live: <id> -->` in the parts and copies the scripts to `live/`); `punches.py` (`items`: every item's statement for the punch stage; `insert`: writes need lines and punches into the parts); `status-to-source.py` (old status lines into Source folds). |
 | `page-text.mjs` | Writes a rendered report page as plain text in reading order, with every fold opened and marked by start and end lines with its title, headings kept, formulas as TeX: `node page-text.mjs /abs/path/report.html [out.txt]`. An interactive figure is one line, `[interactive figure: <caption>; controls: <labels>]`. For the blind review of a report. Needs Playwright (as `phone-check.js`). |
 | `talk/notes-dump.mjs` | Writes a deck's speaker notes as plain text, per slide and state (`slide 03 state 01:` and one `·` line per note), from the deck folder's `slides*.html` in file-name order: `node talk/notes-dump.mjs <deck folder> [out.txt]`. For the blind review of a talk. No dependencies. |
-| `skill/SKILL.md` | The report-writing skill: the workflow around STYLE.md (read, write the layers, render, check). Linked into Claude's skills as `~/.claude/skills/report-writing` (`ln -sfn ~/Documents/Works/report-renderer/skill ~/.claude/skills/report-writing`). |
+| `skill/SKILL.md` | The report-writing skill: the workflow around STYLE.md (read, write the layers, render, check). Linked into Claude's skills as `~/.claude/skills/report-writing` (`ln -sfn ~/Developer/report-renderer/skill ~/.claude/skills/report-writing`). |
 | `talk/` | The talk kit: one self-contained HTML talk per deck folder (`talk/build.mjs`), with steps, animated pictures, live sliders, a presenter view with bullet notes and the light and dark FSU themes; checks `shoot.mjs`, `test-walk.mjs`, `test-live.mjs`; an empty deck to copy, `starter/`; a deck `demo/` showing each mechanism once; brief templates `briefs/`. `talk/SKILL.md` is the talk-writing skill, linked like report-writing (`~/.agent-skills-shared/talk-writing`). |
 | `site/index.md`, `site/publish.sh` | The general index of all projects' reports, and the script that renders it and copies it with the listed reports to the group server scotty (`~/ShinyApps/reports/`, VPN needed). |
 

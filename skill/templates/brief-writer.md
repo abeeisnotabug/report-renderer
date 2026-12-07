@@ -11,8 +11,8 @@ W1. `sources/<source report>` is a checked report on <topic>[, a companion to <p
 (`sources/<paper>.txt`, page images in `sources/<paper>.pdf`)]. Its reader, RMB
 (`sources/notes/<reader notes>`), wants it rewritten as a **topic introduction**: a page that
 reads like a textbook chapter. The rules for every report are in
-`~/Documents/Works/report-renderer/STYLE.md`; what differs for this type is in
-`~/Documents/Works/report-renderer/skill/topic-introduction.md`.
+`~/Developer/report-renderer/STYLE.md`; what differs for this type is in
+`~/Developer/report-renderer/skill/topic-introduction.md`.
 
 W2. An earlier session wrote the writers' contract (`outline.md`) and the writers' plan
 (`plan.md`). RMB reads neither. RMB looks at part 1, rendered as a page, before writer 2 starts, and approves
@@ -26,8 +26,8 @@ match their voice and form, and refer back to their items rather than repeating 
 
 ## What you read
 
-R1. In full: `~/Documents/Works/report-renderer/STYLE.md`, `topic-introduction.md`, the markup description at the top of
-`~/Documents/Works/report-renderer/layers.lua`, `outline.md`, `plan.md`, every note in
+R1. In full: `~/Developer/report-renderer/STYLE.md`, `topic-introduction.md`, the markup description at the top of
+`~/Developer/report-renderer/layers.lua`, `outline.md`, `plan.md`, every note in
 `sources/notes/`, and the parts already written in this folder.
 
 R2. From `sources/<source report>`: the line ranges that `plan.md` gives for your part, plus
@@ -64,8 +64,8 @@ D4. **Display formulas** follow `STYLE.md`.
 D5. **Check your part on the page.** Make a test file `test-N.Rmd`: the YAML header of
 `sources/<source report>` with `layered: true` and `theme: fsu`, then the fragments written so far, yours last.
 From this folder knit it with `Rscript -e 'knitr::knit("test-N.Rmd")'`, render it with
-`~/Documents/Works/report-renderer/render.sh test-N.md`, and run
-`NODE_PATH=$(npm root -g) node ~/Documents/Works/report-renderer/phone-check.js "$PWD/test-N.html"`.
+`~/Developer/report-renderer/render.sh test-N.md`, and run
+`NODE_PATH=$(npm root -g) node ~/Developer/report-renderer/phone-check.js "$PWD/test-N.html"`.
 Fix every warning of the renderer and every finding of the phone check in your part (a link to
 a later part, which does not exist yet, is fine; list it). Read the "Uses:" lines of your items.
 Then delete `test-N.*` and its figure files, but keep your fragment. (Writer 1: see "Your part".)

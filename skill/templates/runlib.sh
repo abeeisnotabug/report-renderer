@@ -55,7 +55,7 @@ claude_run() {  # claude_run <log name> <session args...>; the message comes on 
   env "${envset[@]}" claude -p --model "$MODEL" --effort "$EFFORT" \
     --setting-sources "" --strict-mcp-config --disable-slash-commands \
     --tools "Read,Write,Edit,Glob,Grep,Bash" --permission-mode auto \
-    --add-dir "$D" --add-dir "$HOME/Documents/Works/report-renderer" \
+    --add-dir "$D" --add-dir "$HOME/Developer/report-renderer" \
     "$@" --output-format stream-json --verbose > "$log.log.jsonl" 2> "$log.log.stderr"
 }
 

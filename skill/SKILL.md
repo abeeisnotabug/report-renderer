@@ -1,6 +1,6 @@
 ---
 name: report-writing
-description: Write, rework or extend a report rendered with RMB's shared report renderer (~/Documents/Works/report-renderer): a layered HTML page of one of three types: a paper companion, a topic introduction (a topic or method framed by a question), or a lecture companion (a lecture's notes with the exercises). Use when the user asks for a report, a paper summary, a background report, or changes to an existing report (.md or .Rmd rendered with render.sh). Covers which rules to read, how the explanation levels L1 to L5 map onto the page's layers, and how to build and check the page. Not for answers in chat; those follow the explanation-levels skill.
+description: Write, rework or extend a report rendered with RMB's shared report renderer (~/Developer/report-renderer): a layered HTML page of one of three types: a paper companion, a topic introduction (a topic or method framed by a question), or a lecture companion (a lecture's notes with the exercises). Use when the user asks for a report, a paper summary, a background report, or changes to an existing report (.md or .Rmd rendered with render.sh). Covers which rules to read, how the explanation levels L1 to L5 map onto the page's layers, and how to build and check the page. Not for answers in chat; those follow the explanation-levels skill.
 ---
 
 # Writing a report
@@ -9,7 +9,7 @@ The rules for how reports look and are written are in `STYLE.md` in the renderer
 every report, and in one type file in this folder for each type (Ty1). These files are the only
 authority; this skill is the workflow around them and repeats none of their rules.
 If the renderer folder is missing (a fresh cloud session), clone it first:
-`git clone https://github.com/abeeisnotabug/report-renderer ~/Documents/Works/report-renderer`.
+`git clone https://github.com/abeeisnotabug/report-renderer ~/Developer/report-renderer`.
 
 ## Three types of report
 
@@ -37,7 +37,7 @@ earlier reports as models; the one exception is W3.
 
 ## Before writing
 
-W1. Read `~/Documents/Works/report-renderer/STYLE.md` and the type file in full, every time. They
+W1. Read `~/Developer/report-renderer/STYLE.md` and the type file in full, every time. They
 change.
 
 W2. Read the markup description at the top of `layers.lua` in the same folder: sections, gists,
@@ -276,10 +276,10 @@ section really does (`paper-companion.md`, Pc6).
 ## Building and checking
 
 B0. Figures: after changing a TikZ figure `fig-name.tex`, run
-`~/Documents/Works/report-renderer/tikz2svg.sh fig-name.tex` and commit the `.svg` with it
+`~/Developer/report-renderer/tikz2svg.sh fig-name.tex` and commit the `.svg` with it
 (`STYLE.md`, "Figures and plots").
 
-B1. Render: `~/Documents/Works/report-renderer/render.sh path/to/report.md`, which writes
+B1. Render: `~/Developer/report-renderer/render.sh path/to/report.md`, which writes
 `report.html` next to it. R Markdown is first knitted to `.md` with `knitr::knit()`, run from the
 report's folder. Fix every warning about missing links or lecture entries, every warning that
 a wrapped line starts a list (move the line break so that no line inside a paragraph starts with
@@ -287,7 +287,7 @@ a wrapped line starts a list (move the line break so that no line inside a parag
 labels in bold, **(a)**; `STYLE.md`, "Part labels in bold"). A warning that an image is over 500 KB means: rasterise that plot's heavy
 layer.
 
-B2. Phone check: `NODE_PATH=$(npm root -g) node ~/Documents/Works/report-renderer/phone-check.js
+B2. Phone check: `NODE_PATH=$(npm root -g) node ~/Developer/report-renderer/phone-check.js
 /absolute/path/report.html`. It opens the page in WebKit at 440 px with every fold open. Fix
 until the page width is 440, no display formula scrolls, and no local link is dead. A formula
 that scrolls is split as `STYLE.md` says (aligned rows, short rows), never broken by hand.

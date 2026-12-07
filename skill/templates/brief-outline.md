@@ -11,8 +11,8 @@ W1. `sources/<source report>` is a checked report on <topic>[, a companion to <p
 (`sources/<paper>.txt`, page images in `sources/<paper>.pdf`)]. [Its numbers are checked by
 `sources/<check script>`.] Its reader, RMB (`sources/notes/<reader notes>`), wants it rewritten
 as a **topic introduction**: a report that reads like a textbook chapter. The rules for every
-report are in `~/Documents/Works/report-renderer/STYLE.md`; what differs for this type is in
-`~/Documents/Works/report-renderer/skill/topic-introduction.md`.
+report are in `~/Developer/report-renderer/STYLE.md`; what differs for this type is in
+`~/Developer/report-renderer/skill/topic-introduction.md`.
 
 W2. The report answers one question in <n> parts, one at a time (rule H2). RMB's words:
 "<RMB's question, verbatim>".
@@ -27,9 +27,9 @@ writer 1 (a sample part) before writer 2 starts, and corrects the outline and pl
 
 ## What you do
 
-D1. Read in full: `~/Documents/Works/report-renderer/STYLE.md` (its hierarchy rules H1 to H4
+D1. Read in full: `~/Developer/report-renderer/STYLE.md` (its hierarchy rules H1 to H4
 come first), `topic-introduction.md`, `skill/SKILL.md` in the same folder, the markup
-description at the top of `~/Documents/Works/report-renderer/layers.lua`, every note in
+description at the top of `~/Developer/report-renderer/layers.lua`, every note in
 `sources/notes/`, and `sources/<source report>` [and the paper where the source cites it].
 
 D2. Write `outline.md`, the writers' contract (not for RMB). It is the tree of rule H1. Every

@@ -3,7 +3,7 @@ after the reader stage). Run only if RMB said yes. Fill every <...> and delete t
 fresh Sonnet session, high effort, second account, tools Read and Write only. The work folder
 holds only what the reviewer may see: `page-text.txt`, the figure images
 `page-text-fig-<n>.png`, `page-text-targets.txt` and this brief. Make all of them in one run:
-`node ~/Documents/Works/report-renderer/page-text.mjs <page.html> <work folder>/page-text.txt`.
+`node ~/Developer/report-renderer/page-text.mjs <page.html> <work folder>/page-text.txt`.
 The persona is the audience description of the report's own brief. -->
 
 # Brief: read the page on <topic> as a first-time reader and report every point of confusion
