@@ -89,7 +89,9 @@
          xmin, xmax, ymin, ymax,   limits (default: the panel's range)
          step,               snap to multiples of step (from the lower limit)
          constrain(x, y, v) -> [x, y],   optional: put the point where it may be (e.g. on a circle)
-         color: 'a', label: '$s$' }
+         color: 'a', label: '$s$',
+         labelAt: 'ne'|'nw'|'se'|'sw' or (v) => one of these }   corner of the label (default 'ne');
+                             a function picks it at each draw, e.g. away from a line through the point
      Dragging a point never scrolls the page; swiping anywhere else on the figure does.
    spec.draw(v, P, fig)  called on every change:
        v     current values: v.<slider id> a number, v.<switch id> true/false, v.<choice id>
@@ -301,7 +303,7 @@
     to: '→', mapsto: '↦', equiv: '≡', propto: '∝', subset: '⊂', mid: '|' };
   const BIN = { pm: '±', cdot: '⋅', times: '×', wedge: '∧', vee: '∨', cap: '∩', cup: '∪', setminus: '∖' };
   const ORD = { infty: '∞', partial: '∂', ell: 'ℓ', nabla: '∇', sum: '∑', int: '∫', prod: '∏', dots: '…',
-    ldots: '…', langle: '⟨', rangle: '⟩', lvert: '|', rvert: '|' };
+    ldots: '…', langle: '⟨', rangle: '⟩', lvert: '|', rvert: '|', lVert: '∥', rVert: '∥', Vert: '∥' };
   const OPS = new Set('max min sup inf lim limsup liminf log ln exp sin cos tan det arg'.split(' '));
   const BB = { R: 'ℝ', N: 'ℕ', Z: 'ℤ', Q: 'ℚ', C: 'ℂ', E: '𝔼', P: 'ℙ' };
   const SPACE = { ',': ' ', ';': ' ', ':': ' ', '!': '', ' ': ' ', quad: ' ', qquad: '  ' };
@@ -863,7 +865,13 @@
           const v = F.values[h.pt.id];
           h.g.setAttribute('transform', 'translate(' + r1(L.clamp(h.p.x(v.x), 0, h.p.W)) + ',' + r1(L.clamp(h.p.y(v.y), 0, h.p.H)) + ')');
           const t = h.g.querySelector('text');
-          if (t) { t.replaceChildren(); t.setAttribute('font-size', F.fs); labelSvg(t, h.pt.label, F.fs); }
+          if (t) {
+            t.replaceChildren(); t.setAttribute('font-size', F.fs); labelSvg(t, h.pt.label, F.fs);
+            let d = h.pt.labelAt; if (typeof d === 'function') d = d(F.copy());
+            d = d || 'ne';                                  // label corner: ne, nw, se or sw of the point
+            t.setAttribute('x', d.includes('w') ? -10 : 10); t.setAttribute('text-anchor', d.includes('w') ? 'end' : 'start');
+            t.setAttribute('y', d.includes('s') ? r1(10 + 0.8 * F.fs) : -10);
+          }
         }
         readout.replaceChildren(...F.lines.map(s => { const d = document.createElement('div'); d.appendChild(labelHtml(s)); return d; }));
         const err = host.querySelector('.lf-error');
