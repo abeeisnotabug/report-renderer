@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 # punches.py: the script steps around the punch stage of a companion (SKILL.md Mc4b).
 #
-#   punches.py items  <page.Rmd> <items.md>
-#       Writes every item's statement under `## <id>`: the text of each `::: {#<id> .item}` div
+#   punches.py items  <page.Rmd> <items.md> [<before.Rmd>]
+#       With <before.Rmd> (the page before new items were added, SKILL.md Mc10), only the items whose
+#       id is not in it. Writes every item's statement under `## <id>`: the text of each `::: {#<id> .item}` div
 #       without its inner divs (folds, Steps, Source, Hint, Solution, need lines, punches), R
 #       chunks and figure markers. This is the input of brief-punch.md.
 #   punches.py insert <work folder> <page tag> <punch file> <need file>
@@ -49,9 +50,12 @@ def statement(lines, start, end):
         if depth == 0: keep.append(l)
     return re.sub(r'\n{3,}', '\n\n', '\n'.join(keep)).strip()
 
-def items(src, dst):
+def items(src, dst, before=None):
     lines = pathlib.Path(src).read_text().split('\n')
     spans = item_spans(lines)
+    if before:
+        old = {fid for fid, _, _ in item_spans(pathlib.Path(before).read_text().split('\n'))}
+        spans = [sp for sp in spans if sp[0] not in old]
     text = ['# Items of the page: statements only (no folds, no steps, no status lines)', '']
     for fid, s, e in spans: text += [f'## {fid}', statement(lines, s, e), '']
     pathlib.Path(dst).write_text('\n'.join(text))
@@ -105,6 +109,6 @@ def insert(work, page, punch_file, need_file):
     print('\n'.join(report[2:]))
 
 if __name__ == '__main__':
-    if len(sys.argv) == 4 and sys.argv[1] == 'items': items(sys.argv[2], sys.argv[3])
+    if len(sys.argv) in (4, 5) and sys.argv[1] == 'items': items(*sys.argv[2:])
     elif len(sys.argv) == 6 and sys.argv[1] == 'insert': insert(*sys.argv[2:])
-    else: sys.exit('usage: punches.py items <page.Rmd> <items.md> | insert <work folder> <page> <punch file> <need file>')
+    else: sys.exit('usage: punches.py items <page.Rmd> <items.md> [<before.Rmd>] | insert <work folder> <page> <punch file> <need file>')

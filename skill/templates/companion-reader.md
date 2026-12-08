@@ -9,6 +9,8 @@ work folder as brief-reader.md; the runner replaces <PAGE> by each page's tag. F
 W1. Several writers, one after another, wrote the <lecture | paper> companion `page-<PAGE>` from
 a fixed contract, `contract-<PAGE>.md`. Writers working one after another drift. You are a fresh
 reader (big-tasks T6): you read the whole page once and **list** problems; you do not rewrite.
+[add: Here one writer added new items (a new sheet) to a finished page (SKILL.md Mc10). You
+read the additions, not the whole page (R1b), and R1b replaces what R1 says.]
 [rework: Here there were no writers: the page is a finished page that a planner and the figure
 and punch stages changed (SKILL.md Mc9). You read the changes, not the whole page (R1a), and R1a
 replaces what R1 says about the contract, the items list, the writers' notes and reading the
@@ -40,6 +42,15 @@ against the page right after the planner, made by script), the figures as made
 `punch-fallback-<PAGE>.txt` exists; the need lines from `punch-opus-<PAGE>.md`). Read
 `page-<PAGE>.md` only where one of these needs its context (an item's statement, a figure's place).
 L1 to L3 and L6 apply to the planner's changes only; L5 and L7 in full.]
+
+[add: R1b. The page was finished before this run; one writer added the items of `brief-add-<PAGE>.md`.
+Read the writer's report `add-<PAGE>.md`, `diff-<PAGE>.txt` (the page before the run against the
+page right after the writer, made by script), the figure list `figs-<PAGE>.md`, the figures as made
+(`figs-<PAGE>/frag-*.Rmd`, `figures-<PAGE>.md`), the punches and need lines as inserted (as in R1a),
+`build-<PAGE>.out`, and the transcript of the new material in full. Read `page-<PAGE>.md` only where
+these need their context (the result an added item uses, the place of an added item). Check every
+step of every added solution (L6) against the results it cites. L1 to L3 and L6 apply to the
+additions only; L5 and L7 in full.]
 
 ## What you look for
 

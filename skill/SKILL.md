@@ -165,6 +165,16 @@ figures, adds the visible slip lines and updates the reading guide. Then figures
 Pages one after another (`PARALLEL_PAGES=0`) when a usage window may run out, so that the first
 page finishes whole.
 
+Mc10. **New material for a finished companion** (RMB, 2026-12-08: "have a worker integrate"
+Sheet 8): the exercises of a new sheet, or another addition, go into the finished page instead
+of a new run. `run-companion.sh` with `ADD=1`: the conductor cuts the page as in Mc9
+(`header-<p>.Rmd`, `part-<p>-1.Rmd`, `before-<p>.Rmd`), copies the new transcript into
+`sources/transcripts/` and fills `templates/companion-add.md` (with `brief-add-<p>.md`: what to
+add, where, what stays out). One Opus writer adds the items, their markers and `figs-<p>.md`,
+and renumbers the figures if the page numbers them; then figures (Mc4a), punches for the new
+items only (Mc4b), build, the reader's [add] variant, which reads the diff and checks every
+added solution, and the fixer. Last, Mc7.
+
 ## Making a topic introduction
 
 Agreed with RMB on 2026-11-17. Briefs from the templates in `templates/` (R2):

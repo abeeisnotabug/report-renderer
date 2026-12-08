@@ -43,6 +43,11 @@
 #     (brief-rework.md + brief-rework-<p>.md, MODEL_REWORK) edits the part -> rework-<p>.md; then
 #     figures, punches, build, reader, fixer as above; the reader gets diff-<p>.txt (the planner's
 #     changes), the figure fragments and the punch files.
+#   add mode (ADD=1 in run.conf; SKILL.md Mc10): new material (a new sheet's exercises) added to
+#     a finished page. Set up as for rework (header-<p>.Rmd, part-<p>-1.Rmd, before-<p>.Rmd). Per
+#     page one writer (brief-add.md + brief-add-<p>.md, MODEL_WRITER) adds the items and the figure
+#     list -> add-<p>.md; then figures, punches for the new items only, build, reader (the [add]
+#     variant: it reads diff-<p>.txt), fixer, build.
 # Nothing in the run waits for the conductor except a usage limit by day (runlib.sh).
 # Rerunnable: a stage whose done file exists is skipped. Single steps, for repairs:
 #   ./run-companion.sh transcribe | contracts | chain <page> | figures <page> | punches <page> | summary
@@ -88,7 +93,7 @@ transcribe() {
 
 contracts() {  # one after another: a later page's contract may cite an earlier page's labels
   local p
-  (( ${REWORK:-0} )) && { echo "[contracts] rework mode: no contracts"; return 0; }
+  (( ${REWORK:-0} || ${ADD:-0} )) && { echo "[contracts] rework or add mode: no contracts"; return 0; }
   for p in $PAGES; do
     brief_for brief-contract.md contract-$p.brief brief-contract-$p.md "s/<PAGE>/$p/g"
     stage_as "$MODEL_CONTRACT" contract-$p contract-$p.brief done-contract-$p.md || return 1
@@ -138,7 +143,9 @@ figure_sessions() {  # figure_sessions <page>: the figure workers side by side (
 
 punch_sessions() {  # punch_sessions <page>: Codex (punches) and Claude (need lines) side by side
   local p=$1 pid1 pid2="" rc=0 f
-  python3 -I "$RENDERER/tools/punches.py" items page-$p.Rmd punch-items-$p.md || return 1
+  # added items (ADD=1, SKILL.md Mc10): only the items that are not in the page as it was
+  local before=(); (( ${ADD:-0} )) && before=(before-$p.Rmd)
+  python3 -I "$RENDERER/tools/punches.py" items page-$p.Rmd punch-items-$p.md $before || return 1
   brief_for brief-punch.md punch-$p.base punch-examples.md "s/<PAGE>/$p/g"
   { cat punch-$p.base; printf '\nOutput file: `punch-astra-%s.md` in this folder (write it with your file tools).\n' $p; } > punch-astra-$p.brief
   { cat punch-$p.base; printf '\nOutput file: `punch-opus-%s.md` in this folder.\n' $p; } > punch-opus-$p.brief
@@ -182,7 +189,14 @@ punches() {  # punches <page>: punch sessions, then the need lines and punches i
 chain() {  # chain <page>: writers (or the rework planner), figures and punches, build, reader, fixer, build
   local p=$1 n k
   n=$(writers_of $p); [[ -n "$n" ]] || { echo "page $p not in run.conf"; return 1; }
-  if (( ${REWORK:-0} )); then
+  if (( ${ADD:-0} )); then
+    [[ -s header-$p.Rmd && -s part-$p-1.Rmd && -s before-$p.Rmd ]] \
+      || { echo "[chain-$p] adding needs header-$p.Rmd, part-$p-1.Rmd and before-$p.Rmd"; return 1; }
+    brief_for brief-add.md add-$p.brief brief-add-$p.md "s/<PAGE>/$p/g"
+    stage_as "$MODEL_WRITER" add-$p add-$p.brief add-$p.md || { echo "stopping after the adding writer of $p"; return 1; }
+    [[ -s diff-$p.txt ]] || { assemble_page $p; diff -u before-$p.Rmd page-$p.Rmd > diff-$p.txt; true; }
+    n=0   # no writers
+  elif (( ${REWORK:-0} )); then
     [[ -s header-$p.Rmd && -s part-$p-1.Rmd && -s before-$p.Rmd ]] \
       || { echo "[chain-$p] rework needs header-$p.Rmd, part-$p-1.Rmd and before-$p.Rmd"; return 1; }
     brief_for brief-rework.md rework-$p.brief brief-rework-$p.md "s/<PAGE>/$p/g"
