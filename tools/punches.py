@@ -12,8 +12,9 @@
 #       item's opening line, as `::: need` and `::: {.punch kind="..."}` (the renderer orders the
 #       folds). "none" writes nothing. The kind comes from the item: an exercise (id sheet-, tut-,
 #       exer-, or "Exercise" in its bold title) gets key, a definition demands, an example or a
-#       figure shows, everything else why. An item that already has a need line or punch is left
-#       as it is, so a rerun changes nothing. Writes `punches-<page>.md` (counts, ids skipped,
+#       figure shows, everything else why. An item that already has a need line keeps it and gets
+#       only the missing punch, and the other way round, so a rerun changes nothing. <work folder>
+#       may instead be one .Rmd file (a page already assembled); <page tag> then only names the report. Writes `punches-<page>.md` (counts, ids skipped,
 #       ids in the answers that are not on the page).
 import pathlib, re, sys
 
@@ -78,27 +79,29 @@ def insert(work, page, punch_file, need_file):
     work = pathlib.Path(work)
     P, N = answers(punch_file), answers(need_file)
     seen, n_need, n_punch, skipped = set(), 0, 0, []
-    for part in sorted(work.glob(f'part-{page}-*.Rmd'), key=lambda p: int(p.stem.rsplit('-', 1)[1])):
+    files = [work] if work.suffix == '.Rmd' else sorted(work.glob(f'part-{page}-*.Rmd'), key=lambda p: int(p.stem.rsplit('-', 1)[1]))
+    for part in files:
         lines = part.read_text().split('\n')
         spans = item_spans(lines)
         for fid, s, e in reversed(spans):   # from the end, so earlier line numbers stay valid
             seen.add(fid)
             body = lines[s + 1:e]
-            if any(re.match(r'^:{3,}\s*(need\b|\{[^}]*\.(punch|need)\b)', l) for l in body):
-                skipped.append(fid); continue
+            has_need = any(re.match(r'^:{3,}\s*(need\b|\{[^}]*\.need\b)', l) for l in body)
+            has_punch = any(re.match(r'^:{3,}\s*\{[^}]*\.punch\b', l) for l in body)
+            if has_need and has_punch: skipped.append(fid); continue
             title = next((l for l in body if l.startswith('**')), '')
             need, punch = N.get(fid, {}).get('need'), P.get(fid, {}).get('punch')
             add = []
-            if not none(need): add += ['::: need', need, ':::', '']; n_need += 1
-            if not none(punch): add += [f'::: {{.punch kind="{kind(fid, title)}"}}', punch, ':::', '']; n_punch += 1
+            if not has_need and not none(need): add += ['::: need', need, ':::', '']; n_need += 1
+            if not has_punch and not none(punch): add += [f'::: {{.punch kind="{kind(fid, title)}"}}', punch, ':::', '']; n_punch += 1
             lines[s + 1:s + 1] = add
         part.write_text('\n'.join(lines))
     unknown = sorted((set(P) | set(N)) - seen)
     report = [f'# Punches of page {page}', '',
               f'Need lines written: {n_need} (from {pathlib.Path(need_file).name}); punches written: {n_punch} (from {pathlib.Path(punch_file).name}).',
-              f'Items left as they were (already had a need line or punch): {", ".join(skipped) or "none"}.',
+              f'Items left as they were (already had both a need line and a punch): {", ".join(skipped) or "none"}.',
               f'Ids in the answers that are not items of the page: {", ".join(unknown) or "none"}.']
-    (work / f'punches-{page}.md').write_text('\n'.join(report) + '\n')
+    ((work.parent if work.suffix == '.Rmd' else work) / f'punches-{page}.md').write_text('\n'.join(report) + '\n')
     print('\n'.join(report[2:]))
 
 if __name__ == '__main__':

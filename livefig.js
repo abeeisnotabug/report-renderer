@@ -104,12 +104,16 @@
    4. DRAWING ON A PANEL p (in draw: const p = P.<id>), all in data units
 
      p.setX([a, b]), p.setY([c, d])   change the range for this draw (call before drawing)
+     p.setLabels({ xlabel, ylabel })  change the axis labels for this draw ('' or null: none)
+     p.setXTicks(t), p.setYTicks(t)   change the ticks for this draw (as xticks/yticks in the
+                             panel; null: the default round numbers). All of these hold for
+                             this draw only: the next draw starts from the panel's spec.
      p.line(xs, ys, o)       a path through the points (a NaN breaks it)
      p.fn(f, o)              the graph of x -> f(x) over the x range (o.n = 200 points, o.from, o.to)
      p.points(xs, ys, o)     dots (o.r = 3 px); thousands are fine
      p.segment(x0, y0, x1, y1, o), p.hline(y, o), p.vline(x, o)   straight lines (default muted)
      p.rect(x0, y0, x1, y1, o)   a rectangle between two corners
-     p.bars(xs, ys, o)       bars from o.base = 0 to ys; o.barWidth (default 0.8 of the spacing);
+     p.bars(xs, ys, o)       bars from o.base = 0 to ys; o.barWidth in x-axis data units (default 0.8 of the smallest spacing of xs);
                              o.align 'center' (default) or 'left' (xs = left edges)
      p.steps(xs, ys, o)      a step function: value ys[i] on [xs[i], xs[i+1]] (xs one longer)
      p.area(xs, lo, hi, o)   shaded between two curves; lo or hi may be a number (under a curve:
@@ -136,6 +140,8 @@
    _ and ^ with one character or a {group} (both on one letter stack as in TeX: '$B^H_t$'), the Greek letters (\\alpha ... \\omega, \\varepsilon,
    \\varphi, \\vartheta; capitals \\Gamma \\Delta \\Theta \\Lambda \\Xi \\Pi \\Sigma \\Phi \\Psi
    \\Omega), \\le \\ge \\ne \\approx \\sim \\in \\to \\mapsto \\equiv \\propto \\pm \\cdot \\times
+   \\wedge \\vee \\cap \\cup \\setminus, the operators \\max \\min \\sup \\inf \\lim \\limsup
+   \\liminf \\log \\ln \\exp \\sin \\cos \\tan \\det \\arg (upright; subscripts as usual),
    \\infty \\partial \\ell \\nabla \\sum \\int \\prod \\dots \\ldots \\mid \\langle \\rangle, \\mathbb{R}
    (also N Z Q C E P), \\mathcal{F} (capital letters, KaTeX's calligraphic font), \\text{...}
    \\mathrm{...} \\operatorname{...} (upright; \\operatorname{asinh} x keeps a thin space before x),
@@ -293,9 +299,10 @@
     .split(' ').forEach((w, i, a) => { if (i % 2 === 0) UPPER[w] = a[i + 1]; });
   const REL = { le: '≤', leq: '≤', ge: '≥', geq: '≥', ne: '≠', neq: '≠', approx: '≈', sim: '∼', in: '∈',
     to: '→', mapsto: '↦', equiv: '≡', propto: '∝', subset: '⊂', mid: '|' };
-  const BIN = { pm: '±', cdot: '⋅', times: '×' };
+  const BIN = { pm: '±', cdot: '⋅', times: '×', wedge: '∧', vee: '∨', cap: '∩', cup: '∪', setminus: '∖' };
   const ORD = { infty: '∞', partial: '∂', ell: 'ℓ', nabla: '∇', sum: '∑', int: '∫', prod: '∏', dots: '…',
     ldots: '…', langle: '⟨', rangle: '⟩', lvert: '|', rvert: '|' };
+  const OPS = new Set('max min sup inf lim limsup liminf log ln exp sin cos tan det arg'.split(' '));
   const BB = { R: 'ℝ', N: 'ℕ', Z: 'ℤ', Q: 'ℚ', C: 'ℂ', E: '𝔼', P: 'ℙ' };
   const SPACE = { ',': ' ', ';': ' ', ':': ' ', '!': '', ' ': ' ', quad: ' ', qquad: '  ' };
   const RELSP = ' ', BINSP = ' ';   // three- and four-per-em spaces, close to TeX's spacing
@@ -357,6 +364,10 @@
         else if (BIN[name]) bin(BIN[name], lv);
         else if (ORD[name]) { push(ORD[name], false, lv); last = 'ord'; }
         else if (name in SPACE) push(SPACE[name], false, lv);
+        else if (OPS.has(name)) {   // \max, \log, ...: upright, a thin space before a following argument
+          push(name, false, lv); last = 'ord';
+          let j = i; while (src[j] === ' ') j++; if (/[A-Za-z0-9\\]/.test(src[j] || '')) push('\u2009', false, lv);
+        }
         else if (name === 'mathbb') { push(arg().split('').map(ch => BB[ch] || ch).join(''), false, lv); last = 'ord'; }
         else if (name === 'mathcal') { push(arg(), 'cal', lv); last = 'ord'; }
         else if (/^(text|textrm|mathrm|operatorname)$/.test(name)) {
@@ -508,7 +519,7 @@
   Panel.prototype = {
     // margins from the tick labels and axis labels, then the plot area
     layout() {
-      const p = this, s = p.spec, fs = p.fig.fs, tfs = p.fig.tfs, ax = s.axes !== false;
+      const p = this, s = p.eff(), fs = p.fig.fs, tfs = p.fig.tfs, ax = s.axes !== false;
       p.W = Math.min(p.fig.width, s.maxWidth || Infinity); p.H = Math.round(p.W * p.aspect);
       const yl = ax ? p.ticks('y').map(t => labelWidth(t[1], tfs)) : [];
       p.left = ax ? Math.max(26, Math.round(Math.max(0, ...yl) + 12)) : 6;
@@ -524,7 +535,7 @@
       for (const [k, v] of Object.entries({ x: p.left, y: p.top, width: p.width, height: p.height })) p.clipRect.setAttribute(k, v);
     },
     ticks(axis) {
-      const p = this, given = p.spec[axis + 'ticks'], d = axis === 'x' ? p.xd : p.yd;
+      const p = this, given = p.eff()[axis + 'ticks'], d = axis === 'x' ? p.xd : p.yd;
       if (given) return given.map(t => (Array.isArray(t) ? [t[0], t[1]] : [t, L.fmt(t, Math.max(0, (String(t).split('.')[1] || '').length))]));
       const room = axis === 'x' ? (p.W || 300) / 75 : (p.W || 300) * p.aspect / 48;
       const nt = niceTicks(d[0], d[1], Math.max(2, Math.min(7, Math.round(room))));
@@ -532,11 +543,16 @@
     },
     begin() {
       const p = this;
-      p.xd = p.spec.x.slice(); p.yd = p.spec.y.slice();
+      p.xd = p.spec.x.slice(); p.yd = p.spec.y.slice(); p.cur = {};
       p.layout();
       p.gAxes.replaceChildren(); p.gMarks.replaceChildren(); p.gOver.replaceChildren();
     },
+    // the panel's spec with this draw's changes (setLabels, setXTicks, setYTicks) on top
+    eff() { return Object.assign({}, this.spec, this.cur || {}); },
     setX(d) { this.xd = d.slice(); this.layout(); },
+    setLabels(o) { for (const k of ['xlabel', 'ylabel']) if (k in o) this.cur[k] = o[k]; this.layout(); },
+    setXTicks(t) { this.cur.xticks = t; this.layout(); },
+    setYTicks(t) { this.cur.yticks = t; this.layout(); },
     setY(d) { this.yd = d.slice(); this.layout(); },
     x(v) { const p = this; return p.left + (v - p.xd[0]) / (p.xd[1] - p.xd[0]) * p.width; },
     y(v) { const p = this; return p.top + (1 - (v - p.yd[0]) / (p.yd[1] - p.yd[0])) * p.height; },
@@ -651,7 +667,7 @@
     svg(tag, attrs) { return el(tag, attrs, this.gMarks); },
     // axes, ticks and labels: drawn after draw(), with the ranges draw() chose
     axes() {
-      const p = this, s = p.spec, fs = p.fig.fs, tfs = p.fig.tfs, g = p.gAxes;
+      const p = this, s = p.eff(), fs = p.fig.fs, tfs = p.fig.tfs, g = p.gAxes;
       if (s.zero) {
         if (p.yd[0] < 0 && p.yd[1] > 0) el('path', { d: 'M' + p.left + ',' + r1(p.y(0)) + 'h' + p.width, style: 'stroke:' + L.css('rule') + ';stroke-width:1' }, g);
         if (p.xd[0] < 0 && p.xd[1] > 0) el('path', { d: 'M' + r1(p.x(0)) + ',' + p.top + 'v' + p.height, style: 'stroke:' + L.css('rule') + ';stroke-width:1' }, g);
