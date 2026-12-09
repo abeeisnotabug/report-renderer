@@ -1,7 +1,9 @@
 // Opens a rendered page in WebKit at iPhone width (440 px), opens every fold, and prints:
 // scrollW (page width; 440 means no sideways scroll), items, scrollingDisplays (items whose
 // display formulas scroll), uses (each item's "Uses" list), deadLocal (links to anchors missing
-// on the page), crossPage (links to anchors on other pages, to check by hand), and script errors.
+// on the page), crossPage (links to anchors on other pages, to check by hand), rawMarkup (text with
+// ':::' that pandoc left unparsed, usually a fold under a list item indented less than its marker
+// is wide: 'ii. ' needs 4 spaces), and script errors.
 // On a page with interactive figures (livefig.js) it also prints, under "live": the number of
 // figures; then, in light and in dark mode, every move it made (each slider to its minimum and
 // maximum, each switch flipped, each option picked, each draggable point to its limits, Reset)
@@ -25,6 +27,10 @@ const { webkit } = require('/opt/homebrew/lib/node_modules/playwright');
     out.scrollingDisplays = [...document.querySelectorAll('.katex-display')].filter(d => { const s = d.closest('.math-scroll') || d; return d.scrollWidth > d.clientWidth + 1 || s.scrollWidth > s.clientWidth + 1; }).map(d => (d.closest('.item')||{}).id);
     out.uses = [...document.querySelectorAll('.item')].map(e => e.id + ': ' + (() => { const u = e.querySelector('.uses'); if (!u) return '-'; const c = u.cloneNode(true); c.querySelector('summary')?.remove(); return 'Uses: ' + c.textContent.replace(/\s+/g,' ').replace(/^\s*Uses:\s*/,'').trim(); })());
     const ids = new Set([...document.querySelectorAll('[id]')].map(e => e.id));
+    // fenced-div markup that pandoc did not parse (e.g. a fold under a list item with too little indent)
+    { const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); const raw = []; let n;
+      while ((n = w.nextNode())) { if (/(^|\s):::/.test(n.data) && !n.parentElement.closest('pre,code,script,style,.katex')) raw.push(((n.parentElement.closest('.item')||{}).id || '(no item)') + ': ' + n.data.trim().slice(0, 60)); }
+      out.rawMarkup = raw; }
     out.deadLocal = [...document.querySelectorAll('a[href^="#"]')].map(a => a.getAttribute('href').slice(1)).filter(h => h && !ids.has(h));
     out.crossPage = [...new Set([...document.querySelectorAll('a[href*=".html#"]')].map(a => a.getAttribute('href')).filter(h => !/^https?:/.test(h)))];
     return out;
