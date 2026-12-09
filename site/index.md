@@ -66,14 +66,22 @@ Perkowski's Stochastik II, winter 2026/27: one page per finished chapter of the 
 - [Chapter 2: construction of stochastic processes](stochastik/stochastik2/ch2-construction.html):
   finite-dimensional distributions, Kolmogorov's extension theorem, product measures, Gaussian
   processes, Markov chains and the Poisson process.
+- [Chapter 3: martingales](stochastik/stochastik2/ch3-martingales.html): martingales and
+  their transforms, stopping times and optional stopping, upcrossings and almost sure
+  convergence, uniform integrability and $L^1$ convergence, Doob's inequalities and $L^p$
+  convergence; with 41 interactive figures for the examples and counterexamples.
 
 ### Stochastik III {#stochastik-iii}
 
-Chapter 1 of Galeati's notes (2024/25): Gaussian processes, pre-Brownian motion and white noise,
-with interactive figures. Two versions of the same companion:
+Galeati's notes (2024/25), one companion per chapter, with interactive figures. Chapter 1
+(Gaussian processes, pre-Brownian motion and white noise) has two versions, Claude's and Gemini's:
 
 - [Chapter 1 companion, Claude's version](stochastik/stochastik3/ch1-gaussian-processes-Claude-fsu.html)
 - [Chapter 1 companion, Gemini's version](stochastik/stochastik3/ch1-gaussian-processes-Gemini-fsu.html)
+- [Chapter 2 companion: Brownian motion and Poisson process](stochastik/stochastik3/ch2-brownian-motion-poisson.html):
+  Kolmogorov's continuity criterion and the Brownian motion, its path properties (Hölder below
+  $\frac12$, nowhere differentiable, Lévy's modulus, the iterated logarithm), Lévy processes and
+  the Poisson and compound Poisson processes; with Sheets 2–4 and 20 interactive figures.
 
 ## CCFA and LST-R {#ccfa}
 
@@ -94,3 +102,7 @@ Background for the paper "A Latent State–Trait Perspective on Cross-Classified
   the components, the CC model and the TSO model, what one study can and cannot tell, the related
   models and extensions, to the design, the models and the pitfalls of the illustration; with
   interactive figures.
+- [Paper 3 guide, Gemini's version: CC-FA inside LST-R theory](ccfa/paper3-guide-gemini.html):
+  parallel Gemini-built topic introduction covering the same Paper 3 foundations, equivalence
+  theorems, five-way variance split, context-choice and identifiability limits, finite-occasion
+  pitfalls, related models, and extensions, with 13 interactive figures.

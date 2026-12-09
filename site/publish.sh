@@ -25,12 +25,14 @@ done
 # stochastik/stochastik2/<page>.html
 stoch="$HOME/Documents/Ausbildung/Mathe/8. Semester/Stochastik Perkowski"
 mkdir -p "$stage/stochastik/stochastik2" "$stage/stochastik/stochastik3"
-for page in ch1-conditional-expectation ch2-construction; do
+for page in ch1-conditional-expectation ch2-construction ch3-martingales; do
   cp "$stoch/26-WS-Stoch2/companion/$page.html" "$stage/stochastik/stochastik2/$page.html"
 done
 # the Stochastik III chapter 1 companion in two versions, Claude's and Gemini's (RMB, 2026-12-04)
-cp "$stoch/25-WS-Stoch3/companion/ch1-gaussian-processes-Claude-fsu.html" "$stage/stochastik/stochastik3/ch1-gaussian-processes-Claude-fsu.html"
-cp "$stoch/25-WS-Stoch3/companion-gemini/ch1-gaussian-processes-Gemini-fsu.html" "$stage/stochastik/stochastik3/ch1-gaussian-processes-Gemini-fsu.html"
+cp "$stoch/24-WS-Stoch3/companion/ch1-gaussian-processes-Claude-fsu.html" "$stage/stochastik/stochastik3/ch1-gaussian-processes-Claude-fsu.html"
+cp "$stoch/24-WS-Stoch3/companion-gemini/ch1-gaussian-processes-Gemini-fsu.html" "$stage/stochastik/stochastik3/ch1-gaussian-processes-Gemini-fsu.html"
+# the Stochastik III chapter 2 companion (RMB, 2026-12-09)
+cp "$stoch/24-WS-Stoch3/companion/ch2-brownian-motion-poisson.html" "$stage/stochastik/stochastik3/ch2-brownian-motion-poisson.html"
 
 # CCFA and LST-R: the topic introduction -> ccfa/cc-in-lstr.html, the talk (version 3) ->
 # ccfa/cc-lstr-talk.html
@@ -38,8 +40,9 @@ ccfa="$HOME/Documents/Works/FSU Jena/Projekte/Tobi/CCFA and LST-R/reports"
 mkdir -p "$stage/ccfa"
 cp "$ccfa/cc-in-lstr/cc-in-lstr.html" "$stage/ccfa/cc-in-lstr.html"
 cp "$ccfa/../talks/cc-lstr-v3/cc-lstr-talk.html" "$stage/ccfa/cc-lstr-talk.html"
-# the Paper 3 topic introduction, Claude's version (the name keeps the mark "claude"; RMB, 2026-12-07)
+# the Paper 3 topic introduction, Claude's and Gemini's versions (names keep "claude"/"gemini"; RMB, 2026-12-07)
 cp "$ccfa/paper3-guide-claude/paper3-guide-claude.html" "$stage/ccfa/paper3-guide-claude.html"
+cp "$ccfa/paper3-guide-gemini/paper3-guide-gemini.html" "$stage/ccfa/paper3-guide-gemini.html"
 
 chmod -R a+rX "$stage"
 rsync -a --delete "$stage/" li53vet@scotty.ads.uni-jena.de:/home/FSUJENA/li53vet/ShinyApps/reports/
