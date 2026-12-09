@@ -76,6 +76,16 @@ statement wrong is also flagged in the visible text: right after the statement, 
 "**Slip in the notes:** <what is wrong>; corrected: <the corrected formula or clause>." The fold
 keeps the explanation (RMB, 2026-11-24).
 
+Lc7a. **Slip or note, decided by rule, not asked** (RMB, 2026-12-09: "this can fall under the
+judgment of the task next time without asking"). A wrong reason for a true claim (the notes cite the
+wrong fact, the page names the right one, and the claim stands) is a note in brackets in the running
+text: one sentence, "(The notes give the reason as ...; it is ... that is used.)", with no fold, no
+visible line and no row in the overview. A statement that is false as printed, read literally, is a
+slip as Lc7 says (visible line, fold, overview row, and the count where the page states one); this
+includes an "if and only if" that fails only on a null set because "almost surely" and "for every
+$\omega$" are mixed. The contract, the writers and the reader settle each case by this rule; the
+reader puts it in the review for the fixer, never in RMB's questions.
+
 Lc8. **Final section** of results used without proof (K1): "Earlier results used", restating each
 result cited from earlier courses or chapters under its source's number.
 

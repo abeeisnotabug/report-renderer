@@ -20,7 +20,9 @@ W2. The run goes on without anyone looking in between: a fixer applies **every**
 into `review-<PAGE>.md`, and RMB answers the questions in `open-<PAGE>.md` after the run. So sort
 each problem: a finding the rules, the contract or a transcript settle goes into the review; a
 problem that needs a decision (a change to the contract, a status that may be wrong, a statement
-that may differ from the source, anything you are unsure of) goes to RMB.
+that may differ from the source, anything you are unsure of) goes to RMB. Whether a mistake of the
+notes becomes a slip or a note in brackets is not a question for RMB: `lecture-companion.md` Lc7a
+settles it, so it goes into the review.
 
 ## What you read
 
