@@ -17,6 +17,7 @@ reads on a phone; within a project the pages link to each other.
 - [Stochastik](#stochastik)
   - [Stochastik II companion](#stochastik-ii)
   - [Stochastik III](#stochastik-iii)
+  - [Topic introductions](#stochastik-topics)
 - [CCFA and LST-R](#ccfa)
 
 ## MLTS count and survival {#mlts}
@@ -82,6 +83,13 @@ Galeati's notes (2024/25), one companion per chapter, with interactive figures. 
   Kolmogorov's continuity criterion and the Brownian motion, its path properties (Hölder below
   $\frac12$, nowhere differentiable, Lévy's modulus, the iterated logarithm), Lévy processes and
   the Poisson and compound Poisson processes; with Sheets 2–4 and 20 interactive figures.
+
+### Topic introductions {#stochastik-topics}
+
+- [Probability kernels: one object for likelihoods, posteriors and Markov steps](stochastik/kernels.html):
+  where kernels come from, kernel products as the path rule, Bayes' theorem as the reversal of a
+  kernel, the conditional expectation as an integral against a kernel, Ionescu-Tulcea, and
+  hierarchical models and Metropolis as chains of kernels; with 11 interactive figures.
 
 ## CCFA and LST-R {#ccfa}
 

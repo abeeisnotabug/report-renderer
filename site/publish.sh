@@ -34,6 +34,9 @@ cp "$stoch/24-WS-Stoch3/companion-gemini/ch1-gaussian-processes-Gemini-fsu.html"
 # the Stochastik III chapter 2 companion (RMB, 2026-12-09)
 cp "$stoch/24-WS-Stoch3/companion/ch2-brownian-motion-poisson.html" "$stage/stochastik/stochastik3/ch2-brownian-motion-poisson.html"
 
+# the topic introduction on probability kernels (RMB, 2026-12-09) -> stochastik/kernels.html
+cp "$stoch/26-WS-Stoch2/kernels/kernels.html" "$stage/stochastik/kernels.html"
+
 # CCFA and LST-R: the topic introduction -> ccfa/cc-in-lstr.html, the talk (version 3) ->
 # ccfa/cc-lstr-talk.html
 ccfa="$HOME/Documents/Works/FSU Jena/Projekte/Tobi/CCFA and LST-R/reports"
