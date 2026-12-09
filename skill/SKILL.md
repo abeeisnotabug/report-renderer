@@ -299,7 +299,8 @@ layer.
 
 B2. Phone check: `NODE_PATH=$(npm root -g) node ~/Developer/report-renderer/phone-check.js
 /absolute/path/report.html`. It opens the page in WebKit at 440 px with every fold open. Fix
-until the page width is 440, no display formula scrolls, and no local link is dead. A formula
+until the page width is 440, no display formula scrolls, no local link is dead, and `rawMarkup` is
+empty (a fold under a list item needs an indent as wide as the item's marker: 4 spaces under "ii. "). A formula
 that scrolls is split as `STYLE.md` says (aligned rows, short rows), never broken by hand.
 
 B3. Read the "Uses:" lines in the phone check's output: each item should list what it really
