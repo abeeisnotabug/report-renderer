@@ -110,7 +110,7 @@ run_stage() {  # run_stage <name> <brief file> <done file>
   if [[ -s "$donefile" ]]; then echo "[$name] already done ($donefile exists)"; return 0; fi
   local sid; sid=$(uuidgen | tr 'A-Z' 'a-z')
   local attempt=1 fresh=1 log pid st
-  if [[ "$name" == "${RESUME_STAGE:-}" && -s "$name.session-id" ]]; then
+  if [[ -n "${RESUME_STAGE:-}" && "$name" == ${~RESUME_STAGE} && -s "$name.session-id" ]]; then   # RESUME_STAGE may be a pattern: figs-ch2-*
     sid=$(cat "$name.session-id"); fresh=0; attempt=3   # resume the stopped session
   fi
   echo "$sid" > "$name.session-id"

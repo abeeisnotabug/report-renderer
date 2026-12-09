@@ -58,6 +58,7 @@
 # Usage limits: one limit/decision file pair per chain (limit-<chain>.txt, decision-<chain>.txt);
 # the rest is in runlib.sh. To resume a stopped stage by hand:
 #   CFG_OVERRIDE="$HOME/.claude" RESUME_STAGE=<stage> ./run-companion.sh chain <page>
+#   (RESUME_STAGE may be a pattern, e.g. 'figs-<page>-*' resumes every figure worker of that page)
 cd "${0:A:h}" || exit 1
 D="$PWD"
 CFG="${CFG_OVERRIDE:-$HOME/.claude-second}"   # account the stages start on
