@@ -71,6 +71,10 @@ Perkowski's Stochastik II, winter 2026/27: one page per finished chapter of the 
   their transforms, stopping times and optional stopping, upcrossings and almost sure
   convergence, uniform integrability and $L^1$ convergence, Doob's inequalities and $L^p$
   convergence; with 41 interactive figures for the examples and counterexamples.
+- [Chapter 4: Markov chains](stochastik/stochastik2/ch4-markov-chains.html): transition matrices,
+  stationary and reversible measures, recurrence and transience, the fundamental theorem by
+  coupling, and the ergodic theorem; with 30 interactive figures. Built before the lecture
+  finished the chapter.
 
 ### Stochastik III {#stochastik-iii}
 

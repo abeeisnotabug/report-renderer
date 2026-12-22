@@ -25,7 +25,7 @@ done
 # stochastik/stochastik2/<page>.html
 stoch="$HOME/Documents/Ausbildung/Mathe/8. Semester/Stochastik Perkowski"
 mkdir -p "$stage/stochastik/stochastik2" "$stage/stochastik/stochastik3"
-for page in ch1-conditional-expectation ch2-construction ch3-martingales; do
+for page in ch1-conditional-expectation ch2-construction ch3-martingales ch4-markov-chains; do
   cp "$stoch/26-WS-Stoch2/companion/$page.html" "$stage/stochastik/stochastik2/$page.html"
 done
 # the Stochastik III chapter 1 companion in two versions, Claude's and Gemini's (RMB, 2026-12-04)
