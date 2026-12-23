@@ -37,7 +37,7 @@ waste_gate "${0:t}" || exit 1
 RENDERER="$HOME/Developer/report-renderer"
 SPLICE="$RENDERER/tools/figures-splice.py"
 : ${FIGS_PER_WORKER:=3}
-: ${MODEL_FIGURES:=claude-opus-5-5}   # interactive figures (big-tasks measured facts, 2026-11-25)
+: ${MODEL_FIGURES:=claude-opus-5-6}   # interactive figures (big-tasks measured facts, 2026-11-25)
 
 figures() {  # figures <part numbers...>: workers side by side for those parts' figures, then the splice
   local parts=${(j:,:)@} tag="p${(j:-:)@}-" n k pids=() rc=0

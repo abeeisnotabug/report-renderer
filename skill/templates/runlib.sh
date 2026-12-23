@@ -27,7 +27,7 @@
 : ${D:=$PWD}
 : ${CFG:=$HOME/.claude-second}
 : ${OTHER_CFG:=$HOME/.claude}
-: ${MODEL:=claude-opus-5-5}
+: ${MODEL:=claude-opus-5-6}
 : ${EFFORT:=high}
 : ${LIMIT:=limit.txt}
 : ${DECISION:=decision.txt}
