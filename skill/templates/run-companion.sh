@@ -21,10 +21,12 @@
 #                 then tools/figures-splice.py puts each fragment at its marker `<!-- live: <id> -->`
 #                 in the parts and copies the scripts to live/ -> figures-<p>.md
 #     punches     tools/punches.py items -> punch-items-<p>.md; brief-punch.md + punch-examples.md
-#                 to Codex (CODEX_PUNCH_MODEL, punches) and Claude (MODEL_NEED, need lines), side by
-#                 side -> punch-astra-<p>.md, punch-opus-<p>.md; then tools/punches.py insert puts
-#                 astra's punches and Opus's need lines into the parts -> punches-<p>.md (if Codex
-#                 wrote nothing: Opus's punches, noted in punch-fallback-<p>.txt)
+#                 to Codex (CODEX_PUNCH_MODEL) and Claude (MODEL_NEED), side by side, each with one
+#                 instruction appended: Codex writes punches only, Claude need lines only
+#                 -> punch-astra-<p>.md, punch-opus-<p>.md. If Codex wrote no punches, a separate
+#                 Claude session (MODEL_NEED, punches only) takes their place -> punch-only-<p>.md,
+#                 noted in punch-fallback-<p>.txt. Then tools/punches.py insert puts punches and
+#                 need lines into the parts -> punches-<p>.md
 #     build       script: header + parts -> page-<p>.Rmd, knit, render, phone check -> build-<p>.out
 #     reader      brief-reader.md (<PAGE>) -> open-<p>.md (questions for RMB), review-<p>.md
 #     fixer       brief-fixer.md (<PAGE>): applies every finding of review-<p>.md -> fixed-<p>.md
@@ -49,6 +51,9 @@
 #     list -> add-<p>.md; then figures, punches for the new items only, build, reader (the [add]
 #     variant: it reads diff-<p>.txt), fixer, build.
 # Nothing in the run waits for the conductor except a usage limit by day (runlib.sh).
+# A stage stopped by a network error is retried by itself (runlib.sh). If a figure session still
+# failed, the chain stops before the splice, build and reader: figures-failed-<p>.txt says which
+# and how to resume; chain-<p>.out and run-done.md repeat it. The punch sessions finish first.
 # Rerunnable: a stage whose done file exists is skipped. Single steps, for repairs:
 #   ./run-companion.sh transcribe | contracts | chain <page> | figures <page> | punches <page> | summary
 #   (figures and punches alone: the parts must exist; their scripts run at the end of each)
@@ -57,8 +62,8 @@
 #   ~/.agent-skills-shared/big-tasks/scripts/waste_check.sh "$PWD" run-companion.sh "<launch command>"
 # Usage limits: one limit/decision file pair per chain (limit-<chain>.txt, decision-<chain>.txt);
 # the rest is in runlib.sh. To resume a stopped stage by hand:
-#   CFG_OVERRIDE="$HOME/.claude" RESUME_STAGE=<stage> ./run-companion.sh chain <page>
-#   (RESUME_STAGE may be a pattern, e.g. 'figs-<page>-*' resumes every figure worker of that page)
+#   RESUME_STAGE=<stage> ./run-companion.sh chain <page>
+#   (it resumes on the account it last ran on, CFG_OVERRIDE="$HOME/.claude" forces one; RESUME_STAGE may be a pattern, e.g. 'figs-<page>-*' resumes every figure worker of that page)
 cd "${0:A:h}" || exit 1
 D="$PWD"
 CFG="${CFG_OVERRIDE:-$HOME/.claude-second}"   # account the stages start on
@@ -129,8 +134,10 @@ writers_of() {  # writers_of <page>: its entry in WRITERS
 }
 
 figure_sessions() {  # figure_sessions <page>: the figure workers side by side (no edits to the parts)
-  local p=$1 n k pids=() rc=0
-  n=$(python3 -I "$RENDERER/tools/figures-splice.py" split "$D" $p "${FIGS_PER_WORKER:-3}") || return 1
+  local p=$1 n k pids=() rc=0 failed=()
+  rm -f figures-failed-$p.txt
+  n=$(python3 -I "$RENDERER/tools/figures-splice.py" split "$D" $p "${FIGS_PER_WORKER:-3}") \
+    || { figures_failed $p "the split of figs-$p.md"; return 1; }
   (( n )) || { echo "[figures-$p] no figure list (figs-$p.md)"; return 0; }
   for k in $(seq 1 $n); do
     brief_for brief-figures.md figs-$p-$k.brief figs-$p/list-$k.md "s/<PAGE>/$p/g; s/<K>/$k/g"
@@ -138,8 +145,16 @@ figure_sessions() {  # figure_sessions <page>: the figure workers side by side (
       stage_as "$MODEL_FIGURES" figs-$p-$k figs-$p-$k.brief figs-$p/notes-$k.md ) > chain-figs-$p-$k.out 2>&1 &
     pids+=($!); sleep 10   # start sessions apart (accounts.md Ac1e)
   done
-  for k in $pids; do wait "$k" || rc=1; done   # these pids only (accounts.md Ac1f)
+  for k in $(seq 1 $n); do   # these pids only (accounts.md Ac1f)
+    wait "$pids[$k]" || { rc=1; failed+=(figs-$p-$k); }
+  done
+  (( rc )) && figures_failed $p "${failed[*]}"
   return $rc
+}
+
+figures_failed() {  # figures_failed <page> <what failed>: the line chain-<p>.out and run-done.md show
+  print -r -- "FIGURES FAILED on page $1 ($2; see chain-figs-$1-*.out): no reader was started. Resume with: RESUME_STAGE='figs-$1-*' ./run-companion.sh chain $1" \
+    > figures-failed-$1.txt
 }
 
 punch_sessions() {  # punch_sessions <page>: Codex (punches) and Claude (need lines) side by side
@@ -148,8 +163,11 @@ punch_sessions() {  # punch_sessions <page>: Codex (punches) and Claude (need li
   local before=(); (( ${ADD:-0} )) && before=(before-$p.Rmd)
   python3 -I "$RENDERER/tools/punches.py" items page-$p.Rmd punch-items-$p.md $before || return 1
   brief_for brief-punch.md punch-$p.base punch-examples.md "s/<PAGE>/$p/g"
-  { cat punch-$p.base; printf '\nOutput file: `punch-astra-%s.md` in this folder (write it with your file tools).\n' $p; } > punch-astra-$p.brief
-  { cat punch-$p.base; printf '\nOutput file: `punch-opus-%s.md` in this folder.\n' $p; } > punch-opus-$p.brief
+  # one engine-specific instruction after the examples; the brief itself stays the same for both
+  local punch_only='In this session write punches only: under each `## <id>` the single line `Punch: ...` and no `Need:` line (this replaces the format in T1).'
+  local need_only='In this session write need lines only: under each `## <id>` the single line `Need: ...` and no `Punch:` line (this replaces the format in T1).'
+  { cat punch-$p.base; printf '\n%s\nOutput file: `punch-astra-%s.md` in this folder (write it with your file tools).\n' "$punch_only" $p; } > punch-astra-$p.brief
+  { cat punch-$p.base; printf '\n%s\nOutput file: `punch-opus-%s.md` in this folder.\n' "$need_only" $p; } > punch-opus-$p.brief
   ( LIMIT=limit-punch-$p.txt DECISION=decision-punch-$p.txt
     stage_as "$MODEL_NEED" punch-opus-$p punch-opus-$p.brief punch-opus-$p.md ) > chain-punch-opus-$p.out 2>&1 &
   pid1=$!; sleep 10
@@ -161,6 +179,12 @@ punch_sessions() {  # punch_sessions <page>: Codex (punches) and Claude (need li
     pid2=$!
   fi
   wait "$pid1" || rc=1; [[ -n "$pid2" ]] && wait "$pid2"   # these pids only (accounts.md Ac1f)
+  if ! grep -q '^Punch:' punch-astra-$p.md 2>/dev/null; then   # no punches from Codex: Claude, punches only
+    echo "[punches-$p] Codex wrote no punches: a punch-only session on $MODEL_NEED"
+    { cat punch-$p.base; printf '\n%s\nOutput file: `punch-only-%s.md` in this folder.\n' "$punch_only" $p; } > punch-only-$p.brief
+    ( LIMIT=limit-punch-$p.txt DECISION=decision-punch-$p.txt
+      stage_as "$MODEL_NEED" punch-only-$p punch-only-$p.brief punch-only-$p.md ) > chain-punch-only-$p.out 2>&1 || rc=1
+  fi
   python3 "$USAGE" codex > usage-codex-$p.txt 2>&1
   return $rc
 }
@@ -171,13 +195,16 @@ figures() {  # figures <page>: figure sessions, then the splice into the parts
   return $rc
 }
 
-punch_insert() {  # punch_insert <page>: astra's punches and Opus's need lines into the parts
+punch_insert() {  # punch_insert <page>: astra's punches (or the punch-only rerun's) and Opus's need lines
   local p=$1 pf=punch-astra-$1.md
   [[ -s punch-opus-$p.md ]] || { echo "[punches-$p] no need lines: see chain-punch-opus-$p.out"; return 1; }
   if grep -q '^Punch:' $pf 2>/dev/null; then rm -f punch-fallback-$p.txt
+  elif grep -q '^Punch:' punch-only-$p.md 2>/dev/null; then
+    pf=punch-only-$p.md
+    echo "Codex wrote no punches (see chain-punch-astra-$p.out): punches of the Opus punch-only session used" | tee punch-fallback-$p.txt
   else
-    pf=punch-opus-$p.md
-    echo "Codex wrote no punches (see chain-punch-astra-$p.out): Opus's punches used" | tee punch-fallback-$p.txt
+    pf=punch-opus-$p.md   # holds no punches: only the need lines go in
+    echo "No punches: neither Codex nor the punch-only session wrote any (see chain-punch-astra-$p.out, chain-punch-only-$p.out)" | tee punch-fallback-$p.txt
   fi
   python3 -I "$RENDERER/tools/punches.py" insert "$D" $p $pf punch-opus-$p.md
 }
@@ -189,6 +216,7 @@ punches() {  # punches <page>: punch sessions, then the need lines and punches i
 
 chain() {  # chain <page>: writers (or the rework planner), figures and punches, build, reader, fixer, build
   local p=$1 n k
+  rm -f figures-failed-$p.txt
   n=$(writers_of $p); [[ -n "$n" ]] || { echo "page $p not in run.conf"; return 1; }
   if (( ${ADD:-0} )); then
     [[ -s header-$p.Rmd && -s part-$p-1.Rmd && -s before-$p.Rmd ]] \
@@ -216,13 +244,15 @@ chain() {  # chain <page>: writers (or the rework planner), figures and punches,
       || { echo "stopping after writer $p-$k"; return 1; }
   done
   # figures and punches: the sessions side by side, then the two scripts one after the other
-  # (both edit the parts). A failure here is reported in run-done.md; the chain goes on.
+  # (both edit the parts). Failed figure sessions stop the chain (a page without its figures is not
+  # worth reading); any other failure here is reported and the chain goes on.
   assemble_page $p
-  local pf pp
+  local pf pp figs_ok=1
   ( figure_sessions $p ) > chain-figures-$p.out 2>&1 & pf=$!
   ( punch_sessions $p ) > chain-punches-$p.out 2>&1 & pp=$!
-  wait "$pf" || echo "[chain-$p] a figure session failed: see chain-figures-$p.out"
+  wait "$pf" || figs_ok=0
   wait "$pp" || echo "[chain-$p] a punch session failed: see chain-punches-$p.out"
+  (( figs_ok )) || { echo "[chain-$p] $(cat figures-failed-$p.txt 2>/dev/null || echo "figure sessions failed; no reader")"; return 1; }
   [[ -s figs-$p.md ]] && { python3 -I "$RENDERER/tools/figures-splice.py" "$D" $p \
     || echo "[chain-$p] figures not all placed: see figures-$p.md"; }
   punch_insert $p || echo "[chain-$p] no punches or need lines inserted"
@@ -300,7 +330,8 @@ summary() {
       else
         print -r -- "No final build: the chain stopped early; see chain-$p.out."
       fi
-      if [[ -s figures-$p.md ]]; then print -r -- "Figures: $(sed -n 3p figures-$p.md) $(sed -n 5,6p figures-$p.md | tr '\n' ' ')"
+      if [[ -s figures-failed-$p.txt ]]; then cat figures-failed-$p.txt
+      elif [[ -s figures-$p.md ]]; then print -r -- "Figures: $(sed -n 3p figures-$p.md) $(sed -n 5,6p figures-$p.md | tr '\n' ' ')"
       else print -r -- "Figures: none (no list figs-$p.md from the contract, or the stage did not run)."; fi
       [[ -s punches-$p.md ]] && print -r -- "Punches: $(sed -n 3p punches-$p.md)"
       [[ -s punch-fallback-$p.txt ]] && print -r -- "Punches: $(cat punch-fallback-$p.txt)"
@@ -323,7 +354,11 @@ case "$1" in
               summary; exit $rc ;;
   transcribe) waste_gate "${0:t}" && transcribe ;;
   contracts)  waste_gate "${0:t}" && contracts ;;
-  chain)      waste_gate "${0:t}" && chain "${2:?page}" ;;
+  chain)      waste_gate "${0:t}" || exit 1
+              chain "${2:?page}"; rc=$?
+              # keep run-done.md current: after an earlier run, or when the figures failed again
+              [[ -f run-done.md || -s figures-failed-$2.txt ]] && summary
+              exit $rc ;;
   figures)    waste_gate "${0:t}" && assemble_page "${2:?page}" && figures "$2" ;;
   punches)    waste_gate "${0:t}" && punches "${2:?page}" ;;
   mathcheck)  waste_gate "${0:t}" || exit 1

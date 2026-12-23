@@ -7,6 +7,8 @@ Prints one line:
   noconv         --resume found no conversation with that id
   inuse          the session id is already in use / exists
   limit EPOCH    a usage limit stopped the run and nothing has happened since; EPOCH = reset time
+  network        the run ended because the API server could not be reached (last result line, or
+                 stderr when there is no result line)
   ok             anything else
 
 Only result lines, error assistant lines, rate_limit_event lines and the stderr file are
@@ -32,6 +34,7 @@ last_real = -1      # index of the last assistant line that is not an error
 last_rejected = -1  # index of the last rejected rate-limit event
 last_allowed = -1
 reset_at = None
+result = None       # the last result line
 lines = []
 try:
     lines = open(log, errors="replace").read().splitlines()
@@ -44,6 +47,7 @@ for i, line in enumerate(lines):
         continue
     t = d.get("type")
     if t == "result":
+        result = d
         texts.append(str(d.get("result", "")))
         texts.extend(str(e) for e in (d.get("errors") or []))
     elif t == "assistant":
@@ -62,6 +66,13 @@ for i, line in enumerate(lines):
         else:
             last_allowed = i
 
+def network_error():
+    if result is None:
+        return bool(texts) and "ENOTFOUND" in texts[0]  # stderr only
+    return bool(result.get("is_error")) and (
+        result.get("api_error") == "connection_failed" or "ENOTFOUND" in str(result.get("result", "")))
+
+
 blob = "\n".join(texts)
 idle = time.time() - os.path.getmtime(log) if os.path.exists(log) else 0.0
 if "Not logged in" in blob:
@@ -72,5 +83,7 @@ elif "already in use" in blob or "already exists" in blob:
     print("inuse")
 elif last_rejected > max(last_real, last_allowed) and idle >= min_idle:
     print(f"limit {int(reset_at or 0)}")
+elif network_error():
+    print("network")
 else:
     print("ok")

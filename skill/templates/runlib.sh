@@ -17,6 +17,10 @@
 # LIMIT_DECISION=wait (set in run.conf or the environment) answers every limit with "wait", day
 # and night, without asking: for a run RMB wants kept on one account (RMB, 2026-11-27). The
 # reset time is that of the window that stopped the run (5-hour or weekly; the log's resetsAt).
+# Network error (a run ending in connection_failed / ENOTFOUND): run_stage waits NET_WAIT seconds
+# and resumes the same session on the same account, at most NET_RETRIES times per stage; these
+# retries do not count against MAX_ATTEMPTS (all seven figure workers of a page failed this way
+# after a night wait, 2026-12-09).
 # Tested 2026-11-20 on the normal path; 2026-11-21 the limit path with "move"; 2026-11-24 the
 # night path (wait for the reset, resume the same session) unattended.
 
@@ -32,7 +36,9 @@ STATE="$D/logstate.py"
 USAGE="$HOME/.agent-skills-shared/big-tasks/scripts/usage.py"
 WASTE="$HOME/.agent-skills-shared/big-tasks/scripts/waste_check.sh"
 MAX_ATTEMPTS=12
-RESUME_MSG='You were interrupted (a usage limit). Continue the task of your brief from where you stopped: look at what is already in this folder and do not redo finished work.'
+: ${NET_WAIT:=300}                # network error: seconds between retries
+: ${NET_RETRIES:=12}              # network error: retries per stage (12 x 5 min: an hour's outage)
+RESUME_MSG='You were interrupted (a usage limit or a network outage). Continue the task of your brief from where you stopped: look at what is already in this folder and do not redo finished work.'
 
 waste_gate() {  # waste_gate <runner file>: no start unless the waste check saw this run's shape
   # (big-tasks Wc1-Wc5): runner, run.conf, brief names, sources. Rewording a brief keeps the shape;
@@ -109,14 +115,19 @@ run_stage() {  # run_stage <name> <brief file> <done file>
   local name=$1 brief=$2 donefile=$3
   if [[ -s "$donefile" ]]; then echo "[$name] already done ($donefile exists)"; return 0; fi
   local sid; sid=$(uuidgen | tr 'A-Z' 'a-z')
-  local attempt=1 fresh=1 log pid st
+  local attempt=1 fresh=1 log pid st net=0
   if [[ -n "${RESUME_STAGE:-}" && "$name" == ${~RESUME_STAGE} && -s "$name.session-id" ]]; then   # RESUME_STAGE may be a pattern: figs-ch2-*
     sid=$(cat "$name.session-id"); fresh=0; attempt=3   # resume the stopped session
+    # on the account it last ran on (a move or restart may have changed it), unless CFG_OVERRIDE is set
+    if [[ -z "${CFG_OVERRIDE:-}" && -s "$name.account" ]]; then
+      local prev=$CFG; CFG=$(cat "$name.account"); [[ "$CFG" == "$OTHER_CFG" ]] && OTHER_CFG=$prev
+    fi
   fi
   echo "$sid" > "$name.session-id"
-  while (( attempt <= MAX_ATTEMPTS )); do
+  while (( attempt - net <= MAX_ATTEMPTS )); do
     log="$name"; (( attempt > 1 )) && log="$name.r$attempt"
     echo "[$name] attempt $attempt on $CFG ($MODEL): $(date)"
+    print -r -- "$CFG" > "$name.account"
     if (( fresh )); then
       claude_run "$log" --session-id "$sid" < "$brief" &
     else
@@ -140,6 +151,13 @@ run_stage() {  # run_stage <name> <brief file> <done file>
       limit*) on_limit "$name" "${st#limit }" || return 1 ;;
       noconv) fresh=1 ;;           # the session was never created: start it again
       inuse) fresh=0 ;;
+      network)
+        if (( net >= NET_RETRIES )); then
+          echo "[$name] network error: gave up after $net retries: $(date) (see $log.log.jsonl)"; return 1
+        fi
+        (( net++ ))
+        echo "[$name] network error: retry $net of $NET_RETRIES in ${NET_WAIT}s, same session on the same account: $(date)"
+        sleep $NET_WAIT ;;
       nologin) echo "[$name] not logged in on $CFG: CLAUDE_CONFIG_DIR=\"$CFG\" claude, then /login; rerun"
         return 1 ;;
       *) echo "[$name] ended without $donefile and without a usage limit; stopping (see $log.log.jsonl)"

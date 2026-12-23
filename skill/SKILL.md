@@ -116,9 +116,10 @@ to `live/` and writes `figures-<page>.md` (placed, missing, unused).
 Mc4b. **Need lines and punches, beside the figures.** `tools/punches.py items` writes every item's
 statement into `punch-items-<page>.md`. Codex `gpt-6.2-astra` (high) and Claude Opus (high) get the
 same brief (`brief-punch.md` with `punch-examples.md`: RMB's picks and comments, no rules), side
-by side; `tools/punches.py insert` takes astra's punches and Opus's need lines (RMB's blind test,
-2026-11-25) and writes them into every item, the kind of punch set by the item (why, demands,
-shows, key). If Codex writes nothing, Opus's punches are used and `run-done.md` says so. This
+by side, with one instruction appended after the examples: astra writes punches only, Opus need
+lines only (RMB's blind test, 2026-11-25). If astra writes no punches, a separate Opus session
+writes punches only, and `run-done.md` says so. `tools/punches.py insert` writes both into every
+item, the kind of punch set by the item (why, demands, shows, key). This
 stage sends the item statements and the transcripts to OpenAI (big-tasks accounts.md Co4): say
 so in the cast proposal. Test the model id with one call before the run (accounts.md Co1a).
 
