@@ -61,7 +61,9 @@ delete the variants that do not apply. What a template does not say is added in 
 places ("Your chunk", "Your page", the notes in `sources/notes/`), never by rewriting its rules.
 Do not read an earlier run's briefs, contracts or outlines to write new ones: their
 source-specific details (number of parts, labels, page ranges) carry over into an unrelated
-report. A template that lacks something every run needs is extended in the renderer.
+report. A template that lacks something every run needs is extended in the renderer. No word limits,
+neither for the report nor for the notes of the sessions, unless RMB gives one (skill
+`prompt-writing`, P1).
 
 R2a. *Templates for jobs around reports*, one headless session each: `brief-reorder.md` (a notes file into
 an agreed reading order, content unchanged), `brief-feature.md` (a new feature of the renderer),
@@ -119,7 +121,7 @@ Then `tools/figures-splice.py` puts each fragment at its marker in the parts, co
 to `live/` and writes `figures-<page>.md` (placed, missing, unused).
 
 Mc4b. **Need lines and punches, beside the figures.** `tools/punches.py items` writes every item's
-statement into `punch-items-<page>.md`. Codex `gpt-6.2-astra` (high) and Claude Opus (high) get the
+statement into `punch-items-<page>.md`. Codex `gpt-6.3-astra` (high) and Claude Opus (high) get the
 same brief (`brief-punch.md` with `punch-examples.md`: RMB's picks and comments, no rules), side
 by side, with one instruction appended after the examples: astra writes punches only, Opus need
 lines only (RMB's blind test, 2026-11-25). If astra writes no punches, a separate Opus session
@@ -205,8 +207,8 @@ RMB's words (rule H2 of `STYLE.md`). It reads `topic-introduction.md`, `STYLE.md
 this file, the markup in `layers.lua`, the notes and the source, and writes two files, both for
 the writers. RMB does not read or approve either (RMB approves a sample part, Ti4):
 
-Ti3a. `outline.md`, the writers' contract, about 1,500 words at most (every writer reads it in
-full): the question and its parts, the opening
+Ti3a. `outline.md`, the writers' contract (every writer reads it in full, so it holds only what
+follows, without reasons or derivations): the question and its parts, the opening
 tree (M1); per section its contribution, its paragraphs' jobs in order with the items they state
 (label, one-word status, one line) and its hand-over (M3); the examples and their variants (E3); the figures
 with the reason each earns its place (E1); the known-results boxes (K1); and a "Cut" list of
@@ -236,7 +238,7 @@ another**, each reading the parts already written so that the page keeps one voi
 earlier items instead of repeating them. One common brief plus a paragraph per writer naming its
 part. Each writer writes its fragment (`part-N.Rmd`, no YAML header), builds a test page from the
 fragments so far (knit, render, phone check) and fixes its own findings, then writes
-`notes-N.md` last (at most 300 words: what it could not follow, errors it found in the source or
+`notes-N.md` last (only what it could not follow, errors it found in the source or
 in an earlier part, which it reports and does not fix, and links to later parts). The first
 writer also writes the "Known results" section, because the others cite its boxes. The script
 stops when a writer leaves no notes file or ends with an error. At a usage limit it does not
@@ -258,7 +260,7 @@ end, settles each writer's note (`plan.md` decides between parts; where it is si
 source), and reads the page once as RMB would. Cutting is its main tool: a repeated derivation
 keeps its first place and the second refers back. It changes no claim, formula or number; a
 doubtful one it checks against the source and reports. It runs the plan's check list, builds and
-phone-checks the page, and writes `assembly-report.md` (at most 400 words: fixes, cuts, what is
+phone-checks the page, and writes `assembly-report.md` (only fixes, cuts, what is
 left open, word count).
 
 Ti6a. **Blind review (optional).** After the assembler, and after a major rework, the conductor

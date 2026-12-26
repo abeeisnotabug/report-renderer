@@ -84,11 +84,11 @@ away. These texts were chosen to RMB's taste by a separate stage: a problem with
 
 D1. `open-<PAGE>.md`, first (write it even if it is empty): the questions for RMB, each one
 paragraph labelled Q1, Q2, ...: the place (section and item label), the problem, the options in
-one or two sentences. At most 400 words.
+one or two sentences.
 
 D2. `review-<PAGE>.md`, last: the findings for the fixer, each one paragraph labelled R1, R2, ...
 (most important first): the place, the problem, and the fix exactly enough to apply without a
-decision. At most 900 words. End with one line: the page's word count outside folds, if you can
+decision. Nothing on what is fine. End with one line: the page's word count outside folds, if you can
 tell.
 
 ## Limits

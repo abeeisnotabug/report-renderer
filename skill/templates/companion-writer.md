@@ -93,7 +93,7 @@ D5. **Before you finish,** read your part's first sentences alone: they should g
 of your sections. Read the part once from top to bottom as RMB would, and cut what serves no node
 (H3).
 
-D6. Write `notes-<PAGE>-<K>.md` last, at most 300 words, for the reader: what you could not
+D6. Write `notes-<PAGE>-<K>.md` last, for the reader: only what you could not
 follow in the contract or the rules and why, errors you found in the contract, a transcript or an
 earlier part (do not fix another part; report it), transcript passages that looked wrong, links
 to later parts, the figure files you made, and your part's word count.

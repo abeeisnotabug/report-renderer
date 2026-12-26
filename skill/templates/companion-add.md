@@ -82,7 +82,7 @@ D6. **Check.** Make `test-<PAGE>.Rmd` = `header-<PAGE>.Rmd` and the part; from t
 Fix what your edits broke (markers are HTML comments and render as nothing). Then delete
 `test-<PAGE>.*`.
 
-D7. Last, `add-<PAGE>.md` (at most 300 words): the items added (ids, places), material left out
+D7. Last, `add-<PAGE>.md`, with only: the items added (ids, places), material left out
 and why, the figures (ids, numbers) and the renumbering, other places changed (D5), errors you
 found and did not fix, and doubts about a solution.
 

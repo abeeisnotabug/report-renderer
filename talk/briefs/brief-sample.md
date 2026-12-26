@@ -76,8 +76,8 @@ slide's contact sheet (K2). Delete the screenshots at the end.
 
 ## Output
 
-O1. `plan.md` (at most <words> words), the deck folder with the sample slides and its built
-HTML; `notes-sample.md` last, at most 200 words: which slides are the samples and why they
+O1. `plan.md`, the deck folder with the sample slides and its built
+HTML; `notes-sample.md` last, with only: which slides are the samples and why they
 represent the deck, the checks' results, open questions for RMB, and "done" on its last line.
 
 ## Limits

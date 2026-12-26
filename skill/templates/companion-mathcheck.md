@@ -63,7 +63,7 @@ shorten or reorder text that is correct.
 D2. **Doubts you cannot settle** (the source is ambiguous, two readings are possible, a fix would
 change a statement of the source): do not edit; list them.
 
-D3. Write `mathcheck-<PAGE>-<K>.md` last, at most 600 words: first a line with the number of
+D3. Write `mathcheck-<PAGE>-<K>.md` last, with only: first a line with the number of
 items checked and the number of errors corrected; then each correction as one paragraph (place
 by item label, what was wrong, what it says now); then the doubts (D2), each with the place and
 the question; then errors of the source you found that the page does not yet mark as slips.

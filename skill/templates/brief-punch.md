@@ -4,10 +4,10 @@ brief-punch.md with `punch-examples.md` beside it, fill every <...>, delete this
 companion run, run-companion.sh does the rest (SKILL.md Mc4b): it fills <PAGE>, makes
 `punch-items-<PAGE>.md` from the page (tools/punches.py items), appends punch-examples.md (RMB's
 picks, with RMB's comments), one engine instruction (Codex: punches only; Opus: need lines only)
-and the output file's name, runs Codex gpt-6.2-astra (high) and Claude Opus (high) side by side
+and the output file's name, runs Codex gpt-6.3-astra (high) and Claude Opus (high) side by side
 (if astra writes no punches, a punch-only Opus session), and puts punches and need lines
 into the parts (tools/punches.py insert; the punch's kind comes from the item). Engines, from
-blind tests against RMB's own picks: astra won the punches, Opus the need lines. Examples beat
+blind tests against RMB's own picks: astra (6.2) won the punches, Opus the need lines. Examples beat
 rules: a brief with these examples and no rule list won 6 of 7 punches and 7 of 8 need lines
 against a brief with 33 rules, which had pushed both engines into compressed, hard-to-parse text.
 Do not add rules here; add RMB's next picks, with RMB's comments, to punch-examples.md instead.

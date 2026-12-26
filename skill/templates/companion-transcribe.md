@@ -27,7 +27,7 @@ D2. Write the transcript file or files named in "Your chunk", in the format belo
 if the chunk is long). Then look once more at the formulas you marked as doubtful and fix them
 with as few edits as possible.
 
-D3. Write the done file named in "Your chunk" last, at most 100 words: pages done, the number of
+D3. Write the done file named in "Your chunk" last, with only: pages done, the number of
 `[unclear: ...]` and `[slip? ...]` marks, anything left out.
 
 ## Format of a transcript

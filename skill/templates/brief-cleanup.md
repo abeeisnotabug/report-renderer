@@ -33,7 +33,7 @@ D2. Remove what the plan says. Then rebuild every deliverable that has a build
 first, in the work folder): it must be the same, apart from <allowed differences>. If a build
 fails or differs because of a removed file, bring that file back and note it.
 
-D3. Last, `<work folder>/cleanup-report.md` (at most 300 words): what was removed (counts and
+D3. Last, `<work folder>/cleanup-report.md`, with only: what was removed (counts and
 sizes per folder), what was kept and why, the rebuild results, and every pointer in CLAUDE.md,
 a README or a memory note that now points to a removed file (the conductor updates those).
 

@@ -32,7 +32,7 @@ overflow, a typo, a broken step or control. List everything else; do not rewrite
 
 ## Output
 
-O1. `reader-report.md`, at most 500 words: what you fixed (one line each), what you found and did
+O1. `reader-report.md`, with only: what you fixed (one line each), what you found and did
 not fix (slide, what, why it matters), the number of slides and states, the note words and the
 planned minutes, and "done" on its last line. Delete the screenshots and sheets at the end.
 

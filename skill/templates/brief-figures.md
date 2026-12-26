@@ -69,7 +69,7 @@ D3. Check your figures on a test page in `figs-<PAGE>/`: `test-<K>.Rmd` = a YAML
 overflow. Do not read images of the result: the conductor looks at the figures at the end
 (SKILL.md Mc7).
 
-D4. Last, `figs-<PAGE>/notes-<K>.md` (at most 250 words): for each figure, one line on what it
+D4. Last, `figs-<PAGE>/notes-<K>.md`, with only: for each figure, one line on what it
 shows and anything you changed from the list and why; the files you wrote.
 
 ## Limits

@@ -28,7 +28,7 @@ in order (a blank line between) into `page-<PAGE>.Rmd`; then
 `NODE_PATH=$(npm root -g) node ~/Developer/report-renderer/phone-check.js "$PWD/page-<PAGE>.html"`.
 Fix what your edits broke. Links to other pages of the same run may be missing; ignore them.
 
-D3. Write `fixed-<PAGE>.md` last, at most 200 words: each finding with done or skipped (why).
+D3. Write `fixed-<PAGE>.md` last: one line per finding, with done or skipped (why).
 
 ## Limits
 

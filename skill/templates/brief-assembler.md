@@ -54,7 +54,7 @@ then `~/Developer/report-renderer/render.sh <report name>.md`, then
 Fix every renderer warning and every phone-check finding [except links to other reports, which
 resolve after the move]. Read the "Uses:" lines: each item lists what it really uses.
 
-D6. **Report** in `assembly-report.md`, at most 400 words: what you fixed from the notes, what
+D6. **Report** in `assembly-report.md`: only what you fixed from the notes, what
 you cut (one line each), anything you could not resolve, and the page's word count.
 
 ## Limits

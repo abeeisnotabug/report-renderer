@@ -104,7 +104,7 @@ D8. **Check.** Make `test-<PAGE>.Rmd` = `header-<PAGE>.Rmd` and the part; from t
 Fix what your edits broke (markers are HTML comments and render as nothing). Then delete
 `test-<PAGE>.*`.
 
-D9. Last, `rework-<PAGE>.md` (at most 300 words): the R chunks and what you did with each (kept,
+D9. Last, `rework-<PAGE>.md`, with only: the R chunks and what you did with each (kept,
 replaced by <id>, hidden); the number of new figures; the slip lines added (item ids); figure
 numbers changed; errors you found and did not fix.
 

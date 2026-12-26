@@ -33,7 +33,7 @@ description at the top of `~/Developer/report-renderer/layers.lua`, every note i
 `sources/notes/`, and `sources/<source report>` [and the paper where the source cites it].
 
 D2. Write `outline.md`, the writers' contract (not for RMB). It is the tree of rule H1. Every
-writer reads it in full, so keep it short (about 1,500 words at most):
+writer reads it in full, so it holds only what follows, without reasons or derivations:
 
 D2a. the question and its parts (W2), and the opening tree of the page (M1);
 

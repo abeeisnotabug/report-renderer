@@ -100,7 +100,7 @@ D3. **Coverage.** Every numbered statement of the source in this page's range is
 of a line) against your parts, and write `items-<PAGE>.txt`: one line per numbered statement of
 the range, the label as printed, followed by the item's id, or by "left out: <reason>".
 
-D4. `done-contract-<PAGE>.md` last: at most 200 words, what you could not settle (each with its
+D4. `done-contract-<PAGE>.md` last: only what you could not settle (each with its
 place), and any transcript passage marked unclear that the page needs.
 
 D5. Write each file in one go; do not build a file from many small edits.

@@ -48,7 +48,7 @@ D4. Checks: render the demo and <test pages>, run `phone-check.js` on each, <ext
 feature needs>. Re-render `<one existing page that does not use the feature>` and confirm with
 `cmp` (or a diff of the HTML) that it is unchanged.
 
-D5. Last, `feature-notes.md` in the work folder (at most 300 words): what you built, the markup
+D5. Last, `feature-notes.md` in the work folder, with only: what you built, the markup
 and the API in one screen, what you tested and how, what you left out and why.
 
 ## Limits

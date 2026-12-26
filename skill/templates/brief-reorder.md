@@ -40,7 +40,7 @@ additions). Write the check's output to `reorder-check.txt`.
 
 ## Output
 
-O1. `<new file>`, `reorder-check.txt`, and `notes-reorder.md` last (at most 200 words: what you
+O1. `<new file>`, `reorder-check.txt`, and `notes-reorder.md` last (only what you
 could not place, anything you found inconsistent in the source, and "done" on its last line).
 
 ## Limits

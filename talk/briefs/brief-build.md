@@ -45,7 +45,7 @@ K1. Run SKILL.md K1 in both themes until all pass, and look at every slide's con
 
 ## Output
 
-O1. The deck folder and its built HTML. `notes-build.md` last, at most 300 words: what differs
+O1. The deck folder and its built HTML. `notes-build.md` last, with only: what differs
 from `plan.md` and why, the checks' results, the planned minutes and note words, anything
 RMB must decide, and "done" on its last line.
 

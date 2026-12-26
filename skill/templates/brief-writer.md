@@ -74,7 +74,7 @@ D6. **Before you finish,** read your part's first sentences alone: they should g
 of your sections. Read your part once from top to bottom as RMB would, and cut what serves no
 node (H3).
 
-D7. Write `notes-N.md` last, at most 300 words, for the final session: what you could not follow
+D7. Write `notes-N.md` last, for the final session: only what you could not follow
 in the plan or the rules and why, any error you found in the source or in an earlier part (do
 not fix another part; report it), and any link to a later part you used.
 
