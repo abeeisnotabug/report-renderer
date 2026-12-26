@@ -235,8 +235,8 @@ fragments so far (knit, render, phone check) and fixes its own findings, then wr
 in an earlier part, which it reports and does not fix, and links to later parts). The first
 writer also writes the "Known results" section, because the others cite its boxes. The script
 stops when a writer leaves no notes file or ends with an error. At a usage limit it does not
-stop: it writes `limit.txt`, the main session asks RMB, and the answer in `decision.txt` (wait,
-move, restart) decides (big-tasks Co5a–Co5c; how: the comments at the top of
+stop: it writes `limit.txt`, the main session asks RMB, and the answer in `decision.txt` (wait
+or stop) decides (big-tasks Co5a–Co5c; how: the comments at the top of
 `templates/runlib.sh`). The main
 session's wait on the run also ends when `limit.txt` appears.
 

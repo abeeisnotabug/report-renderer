@@ -63,11 +63,9 @@
 # Usage limits: one limit/decision file pair per chain (limit-<chain>.txt, decision-<chain>.txt);
 # the rest is in runlib.sh. To resume a stopped stage by hand:
 #   RESUME_STAGE=<stage> ./run-companion.sh chain <page>
-#   (it resumes on the account it last ran on, CFG_OVERRIDE="$HOME/.claude" forces one; RESUME_STAGE may be a pattern, e.g. 'figs-<page>-*' resumes every figure worker of that page)
+#   (RESUME_STAGE may be a pattern, e.g. 'figs-<page>-*' resumes every figure worker of that page)
 cd "${0:A:h}" || exit 1
 D="$PWD"
-CFG="${CFG_OVERRIDE:-$HOME/.claude-second}"   # account the stages start on
-OTHER_CFG="$HOME/.claude"; [[ "$CFG" == "$HOME/.claude" ]] && OTHER_CFG="$HOME/.claude-second"
 source "$D/run.conf" || exit 1
 source "$D/runlib.sh" || exit 1
 RENDERER="$HOME/Developer/report-renderer"

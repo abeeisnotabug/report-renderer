@@ -1,6 +1,6 @@
 <!-- Template: optional blind review of a report page (big-tasks Bl1 to Bl5; report-writing skill,
 after the reader stage). Run only if RMB said yes. Fill every <...> and delete this comment. One
-fresh Sonnet session, high effort, second account, tools Read and Write only. The work folder
+fresh Sonnet session, high effort, tools Read and Write only. The work folder
 holds only what the reviewer may see: `page-text.txt`, the figure images
 `page-text-fig-<n>.png`, `page-text-targets.txt` and this brief. Make all of them in one run:
 `node ~/Developer/report-renderer/page-text.mjs <page.html> <work folder>/page-text.txt`.

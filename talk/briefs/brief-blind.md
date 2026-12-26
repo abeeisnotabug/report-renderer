@@ -1,6 +1,6 @@
 <!-- Template: optional blind review of a talk (big-tasks Bl1 to Bl5; talk-writing skill, stage Sg
 after the reader). Run only if RMB said yes. Fill every <...> and delete this comment. One fresh
-Sonnet session, high effort, second account, tools Read and Write only. The review folder holds
+Sonnet session, high effort, tools Read and Write only. The review folder holds
 only what the audience sees and hears: the screenshots and `notes.txt`. Make them first, with
 scripts, not by hand:
   THEME=light NODE_PATH=$(npm root -g) node ~/Developer/report-renderer/talk/shoot.mjs <deck>.html

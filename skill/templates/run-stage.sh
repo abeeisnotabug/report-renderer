@@ -1,7 +1,7 @@
 #!/bin/zsh
 # Template: runs the stages of a topic introduction headless in a work folder
 # (SKILL.md, "Making a topic introduction"). Copy it, runlib.sh and logstate.py from this folder, into the
-# work folder; set the accounts below (big-tasks/accounts.md); then
+# work folder; then
 #   ./run-stage.sh outline      brief-outline.md   -> outline.md, plan.md
 #   ./run-stage.sh writers 3    writers 1..3 one after another (brief-writer.md + brief-writer-N.md),
 #                               then the figures of those parts
@@ -27,11 +27,9 @@
 # Usage limits: the comments at the top of runlib.sh (copy it and logstate.py into the work
 # folder too). The conductor chat watches for limit.txt; the answer goes into decision.txt.
 # To resume a stopped stage by hand (for example after the runner gave up):
-#   CFG_OVERRIDE="$HOME/.claude" RESUME_STAGE=<stage> ./run-stage.sh ...   (stages before it are skipped)
+#   RESUME_STAGE=<stage> ./run-stage.sh ...   (stages before it are skipped)
 cd "${0:A:h}" || exit 1
 D="$PWD"
-CFG="${CFG_OVERRIDE:-$HOME/.claude-second}"   # account the stages start on
-OTHER_CFG="$HOME/.claude"         # account offered at a usage limit
 source "$D/runlib.sh" || exit 1
 waste_gate "${0:t}" || exit 1
 RENDERER="$HOME/Developer/report-renderer"
