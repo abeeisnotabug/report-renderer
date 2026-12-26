@@ -23,8 +23,9 @@ St3. The kit (`kit/`) is shared by every talk. A talk never edits it; a talk's o
 its `style.css`. A change to the kit is a change for all future talks: ask RMB first, then
 rebuild `demo/` and run all checks on it.
 
-St4. Before a talk of more than a few slides, read `~/.agent-skills-shared/big-tasks/SKILL.md`
-and ask RMB for the cast (its S1). The stages are below (Stages).
+St4. Before a talk of more than a few slides, load the skill `big-tasks` (with the Skill
+tool: a skill that was only read as a file is not restored after a compaction) and ask RMB for the
+cast (its S1). The stages are below (Stages).
 
 ## The deck folder
 
@@ -180,7 +181,7 @@ talk's briefs. Run each stage headless in an ignored work folder next to the tal
 report's: for a talk, set its stages to `sample` (`brief-sample.md`, done-file
 `notes-sample.md`), `build` and `reader`.
 
-Sg6. Costs of earlier runs: big-tasks, its measured facts. Log each new run's costs there
+Sg6. Costs of earlier runs: big-tasks, `measured-facts.md`. Log each new run's costs there
 (big-tasks Co6).
 
 ## Publishing

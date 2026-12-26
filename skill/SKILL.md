@@ -51,8 +51,9 @@ notation and derivations only, never for its structure (St1).
 ## Long reports
 
 R1. A report that takes more than one session (a long paper, many sections, a lecture chapter) is
-a big task: read `~/.agent-skills-shared/big-tasks/SKILL.md` first and ask RMB for the cast before
-anything starts (its S1, in its short form). Effort is high at most.
+a big task: first load the skill `big-tasks` (with the Skill tool: a skill that was only read as a
+file is not restored after a compaction) and ask RMB for the cast before anything starts (its S1,
+in its short form). Effort is high at most.
 
 R2. **Briefs come from the templates in `templates/`, never freehand.** Copy the type's
 templates into the work folder, fill their placeholders from the request and the sources, and
@@ -61,6 +62,10 @@ places ("Your chunk", "Your page", the notes in `sources/notes/`), never by rewr
 Do not read an earlier run's briefs, contracts or outlines to write new ones: their
 source-specific details (number of parts, labels, page ranges) carry over into an unrelated
 report. A template that lacks something every run needs is extended in the renderer.
+
+R2a. *Templates for jobs around reports*, one headless session each: `brief-reorder.md` (a notes file into
+an agreed reading order, content unchanged), `brief-feature.md` (a new feature of the renderer),
+`brief-cleanup.md` (removes the run history from a project repository).
 
 R3. **Waste check before the launch.** Every runner starts only after the waste check of
 big-tasks (Wc1 to Wc5) has run on the run's current shape (runner, config, brief names,
@@ -120,8 +125,8 @@ by side, with one instruction appended after the examples: astra writes punches 
 lines only (RMB's blind test, 2026-11-25). If astra writes no punches, a separate Opus session
 writes punches only, and `run-done.md` says so. `tools/punches.py insert` writes both into every
 item, the kind of punch set by the item (why, demands, shows, key). This
-stage sends the item statements and the transcripts to OpenAI (big-tasks accounts.md Co4): say
-so in the cast proposal. Test the model id with one call before the run (accounts.md Co1a).
+stage sends the item statements and the transcripts to OpenAI (big-tasks accounts.md Cx4): say
+so in the cast proposal. Test the model id with one call before the run (accounts.md Cx1a).
 
 Mc5. **Stage 4 and 5, reader and fixer** (big-tasks T6), Sonnet. The render and phone check run
 by script before the reader and after the fixer. The reader sorts its findings: what the rules,
@@ -180,7 +185,7 @@ added solution, and the fixer. Last, Mc7.
 
 Agreed with RMB on 2026-11-17. Briefs from the templates in `templates/` (R2):
 `brief-outline.md`, `brief-writer.md`, `brief-figures.md`, `brief-assembler.md`, `brief-blind.md` (optional, Ti6a),
-and `run-stage.sh` (with `runlib.sh` and `logstate.py`) to run them. Costs of earlier runs: big-tasks, its measured facts.
+and `run-stage.sh` (with `runlib.sh` and `logstate.py`) to run them. Costs of earlier runs: big-tasks, `measured-facts.md`.
 
 Ti1. **Source first.** The content comes from a checked source (for example a checked report on
 the topic, its R checks and the paper it is based on), and the topic introduction rewrites its

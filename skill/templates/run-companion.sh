@@ -277,7 +277,7 @@ chains() {
 }
 
 mathcheck() {  # every part of every page side by side, then a build per page
-  # ENGINE_MATHCHECK=codex runs each part as one Codex turn (big-tasks accounts.md Co1) with
+  # ENGINE_MATHCHECK=codex runs each part as one Codex turn (big-tasks accounts.md Cx1) with
   # CODEX_MODEL at high effort; the reply goes to codex-mathcheck-<p>-<k>/, the done file is the
   # same. Codex's sandbox cannot run WebKit, so the builds stay here, after the turns.
   local p k n pids=() rc=0
